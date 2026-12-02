@@ -7,9 +7,9 @@
 <title>Customer Debt Book</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-:root{--bg:#f4f6f5;--card:#ffffff;--ink:#1c2420;--mute:#6b7872;--line:#dde3e0;--brand:#1f7a4d;--brand2:#e8f4ee;--red:#c0392b;--red2:#fdecea;--amber:#b7791f;--th:#f0f3f1;--ghost:#eef0ef;--warnbg:#fffaf0;--btn:#1f7a4d;--redbtn:#c0392b;--hdr:#1f7a4d;--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1613;--card:#17211c;--ink:#e7eee9;--mute:#9aaba2;--line:#2a3731;--brand:#4cc48a;--brand2:#1c3427;--red:#f0786a;--red2:#3b201d;--amber:#e0a93f;--th:#1e2a24;--ghost:#25322b;--warnbg:#2c2618;--btn:#23805a;--redbtn:#bb4338;--hdr:#153a29;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1613;--card:#17211c;--ink:#e7eee9;--mute:#9aaba2;--line:#2a3731;--brand:#4cc48a;--brand2:#1c3427;--red:#f0786a;--red2:#3b201d;--amber:#e0a93f;--th:#1e2a24;--ghost:#25322b;--warnbg:#2c2618;--btn:#23805a;--redbtn:#bb4338;--hdr:#153a29;color-scheme:dark}
+:root{--bg:#f4f6f5;--card:#ffffff;--ink:#1c2420;--mute:#6b7872;--line:#dde3e0;--brand:#1f7a4d;--brand2:#e8f4ee;--red:#c0392b;--red2:#fdecea;--amber:#b7791f;--th:#f0f3f1;--ghost:#eef0ef;--warnbg:#fffaf0;--btn:#1f7a4d;--redbtn:#c0392b;--hdr:#1f7a4d;--amber2:#fdf0d5;--amberink:#8a5a0b;--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1613;--card:#17211c;--ink:#e7eee9;--mute:#9aaba2;--line:#2a3731;--brand:#4cc48a;--brand2:#1c3427;--red:#f0786a;--red2:#3b201d;--amber:#e0a93f;--th:#1e2a24;--ghost:#25322b;--warnbg:#2c2618;--btn:#23805a;--redbtn:#bb4338;--hdr:#153a29;--amber2:#3a2f14;--amberink:#e0a93f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1613;--card:#17211c;--ink:#e7eee9;--mute:#9aaba2;--line:#2a3731;--brand:#4cc48a;--brand2:#1c3427;--red:#f0786a;--red2:#3b201d;--amber:#e0a93f;--th:#1e2a24;--ghost:#25322b;--warnbg:#2c2618;--btn:#23805a;--redbtn:#bb4338;--hdr:#153a29;--amber2:#3a2f14;--amberink:#e0a93f;color-scheme:dark}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hdr)}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
@@ -65,6 +65,32 @@ td.num,th.num{text-align:end;white-space:nowrap}
 .tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
 .tag.d{background:var(--red2);color:var(--red)}.tag.p{background:var(--brand2);color:var(--brand)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:40;max-width:90vw;display:none;font-size:14px}
+
+nav{gap:2px}
+nav button{min-width:0;min-height:48px;padding:6px 2px;font-size:13px;line-height:1.2;white-space:normal;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.nb{position:absolute;top:3px;inset-inline-end:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:var(--bg);font-size:11px;font-weight:700;line-height:18px}
+@media(max-width:359px){nav button{font-size:12px}}
+.tag.w{background:var(--amber2);color:var(--amberink)}
+.tag.d.solid{background:var(--red);color:var(--bg)}
+.row.s-red{border-inline-start:4px solid var(--red)}
+.row.s-amber{border-inline-start:4px solid var(--amber)}
+.row.s-ok{border-inline-start:4px solid var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand2);border-color:var(--brand);color:var(--brand)}
+.chip small{margin-inline-start:6px;color:var(--mute);font-weight:700}
+#modal.stk input,#modal.stk select,#modal.stk .btn{min-height:44px}
+#modal.stk input[type=checkbox]{min-height:0}
+.step{display:flex;align-items:center;gap:8px;direction:ltr}
+.step button{width:52px;height:52px;border:0;border-radius:10px;background:var(--ghost);color:var(--ink);font-size:26px;font-weight:700;cursor:pointer;flex:none}
+.step input{text-align:center;font-size:22px;font-weight:700;height:52px;flex:1;min-width:0}
+.qtyBig{font-size:30px;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.tile{min-height:56px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;padding:4px 2px;cursor:pointer}
+.tile b{display:block;font-size:19px}
+.tile small{color:var(--mute);font-size:11px;line-height:1.2}
+.tile.z{opacity:.55}
+.arow{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;border-top:1px solid var(--line);cursor:pointer}
 </style>
 <header>
  <h1 id="appTitle"></h1>
@@ -72,15 +98,461 @@ td.num,th.num{text-align:end;white-space:nowrap}
  <button data-a="logout" style="display:none"></button>
  <button data-a="menu"></button>
 </header>
-<nav><button data-a="tab" data-v="home" id="t1"></button><button data-a="tab" data-v="customers" id="t2"></button><button data-a="tab" data-v="quick" id="t3"></button></nav>
+<nav><button data-a="tab" data-v="home" id="t1"></button><button data-a="tab" data-v="customers" id="t2"></button><button data-a="tab" data-v="quick" id="t3"></button><button data-a="tab" data-v="stock" id="t4"></button></nav>
 <main id="main"></main>
 <div id="modalBg"><div id="modal"></div></div>
 <div id="toast" role="status"></div>
 <script>
+/* inventory_logic.js - pure inventory logic (no DOM, no storage, no clock).
+   Works in the browser (window.InvLogic) and in node (module.exports).
+   Every function takes "today" / "now" as an argument so tests are deterministic.
+   Dates are plain local calendar strings YYYY-MM-DD (same as the app's today()). */
+(function (root) {
+'use strict';
+
+var VERSION = 1;
+var MAX_LOTS = 12;          // dated batches kept per item
+var MAX_HIST = 10;          // movements kept inside the item document
+var URGENT_DAYS = 3;        // expiring within this many days = severity 2
+var MAX_QTY = 1e9;
+
+/* ---------- number / date helpers ---------- */
+function toWestern(s) {
+  return String(s == null ? '' : s)
+    .replace(/[٠-٩]/g, function (x) { return String(x.charCodeAt(0) - 0x0660); })
+    .replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); });
+}
+function round3(n) { return Math.round(n * 1000) / 1000; }
+
+/* parseQty("٣٫٥") -> 3.5 ; "1,5" -> 1.5 ; "1,500" -> 1500 ; "-2" / "abc" / "" -> null.
+   Arabic decimal sep (U+066B) and "." are decimal; U+066C is thousands; "," is thousands only
+   when it is followed by exactly 3 digits groups (1,500 / 12,345,678), otherwise decimal. */
+function parseQty(input) {
+  if (typeof input === 'number') {
+    return (isFinite(input) && input >= 0 && input <= MAX_QTY) ? round3(input) : null;
+  }
+  var s = toWestern(input).replace(/٬/g, ',').replace(/٫/g, '.').replace(/\s+/g, '');
+  if (!s) return null;
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+  else if (/^\d*,\d{1,2}$/.test(s) || /^\d+,\d{4,}$/.test(s)) s = s.replace(',', '.');
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  var n = parseFloat(s);
+  if (!isFinite(n) || n < 0 || n > MAX_QTY) return null;
+  return round3(n);
+}
+
+function parseYMD(str) {
+  var s = toWestern(str).trim().replace(/[\/.]/g, '-');
+  var m = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(s);
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], d;
+  if (mo < 1 || mo > 12 || y < 1900 || y > 2200) return null;
+  if (m[3] === undefined) d = new Date(Date.UTC(y, mo, 0)).getUTCDate(); // YYYY-MM = last day of month
+  else d = +m[3];
+  var dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { y: y, mo: mo, d: d, ms: dt.getTime() };
+}
+/* normDate("2026-3-7") -> "2026-03-07" ; "2027-03" -> "2027-03-31" ; invalid/empty -> null */
+function normDate(str) {
+  var p = parseYMD(str);
+  if (!p) return null;
+  return p.y + '-' + String(p.mo).padStart(2, '0') + '-' + String(p.d).padStart(2, '0');
+}
+/* whole calendar days from today to dateStr (negative = past). Pure UTC maths: no DST / timezone drift. */
+function daysUntil(dateStr, today) {
+  var a = parseYMD(dateStr), b = parseYMD(today);
+  if (!a || !b) return null;
+  return Math.round((a.ms - b.ms) / 86400000);
+}
+
+/* ---------- settings ---------- */
+function getInvSettings(s) {
+  s = s || {};
+  var w = parseQty(s.expWarnDays);
+  var m = parseQty(s.defMinQty);
+  return {
+    expWarnDays: (w === null || w > 365) ? 14 : Math.floor(w),
+    defMinQty: m === null ? 0 : m,
+    ownerWa: String(toWestern(s.ownerWa || '')).replace(/\D/g, ''),
+    cashierCount: s.cashierCount === true
+  };
+}
+
+/* ---------- item normalisation (tolerates old / partial / hand-edited documents) ---------- */
+function cleanName(n) { return String(n == null ? '' : n).replace(/\s+/g, ' ').trim().slice(0, 80); }
+function optNum(v) { var n = parseQty(v); return n === null ? null : n; }
+
+function normItem(raw) {
+  raw = raw || {};
+  var qty = parseQty(raw.qty); if (qty === null) qty = 0;
+  var lots = [];
+  (Array.isArray(raw.lots) ? raw.lots : []).forEach(function (l) {
+    var q = parseQty(l && l.q), e = normDate(l && l.e);
+    if (q !== null && q > 0 && e) lots.push({ q: q, e: e });
+  });
+  lots = mergeLots(lots);
+  // dated stock can never exceed the total: trim from the oldest expiry first
+  var sum = sumLots(lots);
+  if (sum > qty) lots = takeFromLots(lots, round3(sum - qty)).lots;
+  var warn = parseQty(raw.warnDays);
+  return {
+    id: String(raw.id || ''),
+    name: cleanName(raw.name),
+    unit: String(raw.unit || 'pcs').trim().slice(0, 16) || 'pcs',
+    qty: qty,
+    minQty: optNum(raw.minQty),
+    warnDays: (warn === null || warn > 365) ? null : Math.floor(warn),
+    lots: lots.slice(0, MAX_LOTS),
+    price: optNum(raw.price),
+    cost: optNum(raw.cost),
+    barcode: String(toWestern(raw.barcode || '')).replace(/\s+/g, '').slice(0, 32),
+    cat: String(raw.cat || '').trim().slice(0, 30),
+    off: raw.off === true,
+    created: +raw.created || 0,
+    upd: +raw.upd || 0,
+    updBy: String(raw.updBy || ''),
+    updById: String(raw.updById || ''),
+    hist: (Array.isArray(raw.hist) ? raw.hist : []).slice(0, MAX_HIST),
+    v: VERSION
+  };
+}
+
+function newItem(fields, ctx) {
+  ctx = ctx || {};
+  var it = normItem(Object.assign({}, fields, { id: fields && fields.id || ctx.id, created: ctx.now || 0 }));
+  if (!it.name) return { ok: false, error: 'NAME_REQUIRED' };
+  if (!it.id) return { ok: false, error: 'ID_REQUIRED' };
+  it.upd = ctx.now || 0;
+  if (ctx.by) { it.updBy = ctx.by.name || ''; it.updById = ctx.by.id || ''; }
+  return { ok: true, item: it };
+}
+
+/* ---------- lots ---------- */
+function sumLots(lots) { var s = 0; (lots || []).forEach(function (l) { s += l.q; }); return round3(s); }
+function mergeLots(lots) {
+  var map = {};
+  lots.forEach(function (l) { map[l.e] = round3((map[l.e] || 0) + l.q); });
+  return Object.keys(map).sort().map(function (e) { return { q: map[e], e: e }; });
+}
+/* remove `amount` from dated lots, oldest expiry first. Returns {lots, taken (from dated lots)} */
+function takeFromLots(lots, amount) {
+  var left = amount, out = [], taken = 0;
+  lots.slice().sort(function (a, b) { return a.e < b.e ? -1 : a.e > b.e ? 1 : 0; }).forEach(function (l) {
+    if (left <= 0) { out.push({ q: l.q, e: l.e }); return; }
+    var t = Math.min(l.q, left);
+    left = round3(left - t); taken = round3(taken + t);
+    var rest = round3(l.q - t);
+    if (rest > 0) out.push({ q: rest, e: l.e });
+  });
+  return { lots: out, taken: taken };
+}
+
+/* ---------- movement log embedded in the item (no extra collection) ---------- */
+function pushHist(item, entry) {
+  return [entry].concat(item.hist || []).slice(0, MAX_HIST);
+}
+function stamp(item, o, delta, extra, ctx) {
+  ctx = ctx || {};
+  var by = ctx.by || {};
+  var e = { t: ctx.now || 0, o: o, q: delta, n: item.qty, b: by.name || '' };
+  if (by.id) e.bid = by.id;
+  if (extra) Object.keys(extra).forEach(function (k) { e[k] = extra[k]; });
+  item.hist = pushHist(item, e);
+  item.upd = ctx.now || 0; item.updBy = by.name || ''; item.updById = by.id || '';
+  return item;
+}
+
+/* ---------- stock operations: never throw, never mutate input, never go negative ---------- */
+/* receive(item, qty, expiry, ctx?)  expiry: '' / null = undated stock
+   ctx = { now: epoch ms, by: {id,name}, today: 'YYYY-MM-DD' (enables the past-expiry typo check) } */
+function receive(item, qty, expiry, ctx) {
+  ctx = ctx || {};
+  var q = parseQty(qty);
+  if (q === null || q <= 0) return { ok: false, error: 'BAD_QTY' };
+  var it = normItem(item);
+  var e = null;
+  if (expiry !== undefined && expiry !== null && String(expiry).trim() !== '') {
+    e = normDate(expiry);
+    if (!e) return { ok: false, error: 'BAD_DATE' };
+    if (ctx.today && daysUntil(e, ctx.today) < 0 && !ctx.allowPast) return { ok: false, error: 'PAST_EXPIRY' };
+  }
+  if (e) {
+    var lots = mergeLots(it.lots.concat([{ q: q, e: e }]));
+    if (lots.length > MAX_LOTS) return { ok: false, error: 'LOT_LIMIT' };
+    it.lots = lots;
+  }
+  it.qty = round3(it.qty + q);
+  stamp(it, 'in', q, e ? { e: e } : null, ctx);
+  return { ok: true, item: it };
+}
+
+/* use(item, qty, ctx?) - sells / consumes. Oldest-expiry batches first, then undated stock.
+   qty > stock -> { ok:false, error:'INSUFFICIENT', available } and the item is untouched. */
+function use(item, qty, ctx) {
+  var q = parseQty(qty);
+  if (q === null || q <= 0) return { ok: false, error: 'BAD_QTY' };
+  var it = normItem(item);
+  if (q > it.qty + 1e-9) return { ok: false, error: 'INSUFFICIENT', available: it.qty };
+  it.lots = takeFromLots(it.lots, Math.min(q, sumLots(it.lots))).lots;
+  it.qty = round3(Math.max(0, it.qty - q));
+  stamp(it, 'out', q, null, ctx);
+  return { ok: true, item: it };
+}
+
+/* setCount(item, qty, ctx?) - stock take. Count lower: removes oldest dated stock first.
+   Count higher: the extra is undated. 0 clears all lots. */
+function setCount(item, qty, ctx) {
+  var q = parseQty(qty);
+  if (q === null) return { ok: false, error: 'BAD_QTY' };
+  var it = normItem(item);
+  var before = it.qty;
+  if (q < sumLots(it.lots)) it.lots = takeFromLots(it.lots, round3(sumLots(it.lots) - q)).lots;
+  it.qty = q;
+  stamp(it, 'set', round3(q - before), null, ctx);
+  return { ok: true, item: it };
+}
+
+/* ---------- status & alerts ---------- */
+var KIND_RANK = { out: 0, expired: 1, low: 2, expSoon: 3 };
+
+function itemStatus(item, today, settings) {
+  var it = normItem(item), S = getInvSettings(settings);
+  var warn = it.warnDays === null ? S.expWarnDays : it.warnDays;
+  var minEff = it.minQty === null ? S.defMinQty : it.minQty;
+  var st = {
+    id: it.id, name: it.name, unit: it.unit, qty: it.qty, minQty: minEff, warnDays: warn,
+    flags: { out: false, low: false, expired: false, expSoon: false },
+    severity: 0, kinds: [],
+    expiredQty: 0, expiredDate: null, expiredAgo: null,
+    soonQty: 0, soonDate: null, soonDays: null,
+    key: ''
+  };
+  if (it.off) return st;
+  if (it.qty <= 0) st.flags.out = true;
+  else if (minEff > 0 && it.qty <= minEff) st.flags.low = true;
+  it.lots.forEach(function (l) {
+    var d = daysUntil(l.e, today);
+    if (d === null) return;
+    if (d < 0) {
+      st.flags.expired = true; st.expiredQty = round3(st.expiredQty + l.q);
+      if (st.expiredDate === null || l.e < st.expiredDate) { st.expiredDate = l.e; st.expiredAgo = -d; }
+    } else if (d <= warn) {
+      st.flags.expSoon = true; st.soonQty = round3(st.soonQty + l.q);
+      if (st.soonDate === null || l.e < st.soonDate) { st.soonDate = l.e; st.soonDays = d; }
+    }
+  });
+  var f = st.flags;
+  if (f.out || f.expired) st.severity = 3;
+  else if (f.low || (f.expSoon && st.soonDays <= URGENT_DAYS)) st.severity = 2;
+  else if (f.expSoon) st.severity = 1;
+  ['out', 'expired', 'low', 'expSoon'].forEach(function (k) { if (f[k]) st.kinds.push(k); });
+  st.primary = st.kinds[0] || null;
+  st.key = st.expiredDate || st.soonDate || '9999-12-31';
+  return st;
+}
+
+/* sorted: severity desc, then kind (out, expired, low, expSoon), then date asc (earliest first), then name */
+function alertList(items, today, settings) {
+  var out = [];
+  (items || []).forEach(function (it) {
+    var s = itemStatus(it, today, settings);
+    if (s.severity > 0) out.push(s);
+  });
+  out.sort(function (a, b) {
+    if (a.severity !== b.severity) return b.severity - a.severity;
+    var ka = KIND_RANK[a.primary], kb = KIND_RANK[b.primary];
+    if (ka !== kb) return ka - kb;
+    if (a.key !== b.key) return a.key < b.key ? -1 : 1;
+    return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+  });
+  return out;
+}
+
+function alertCounts(alerts) {
+  var c = { out: 0, low: 0, expired: 0, expSoon: 0, items: (alerts || []).length };
+  (alerts || []).forEach(function (a) { a.kinds.forEach(function (k) { c[k]++; }); });
+  return c;
+}
+
+/* ---------- Arabic WhatsApp message ---------- */
+function fmtQty(n) {
+  return (Math.round(n * 1000) / 1000).toLocaleString('en-US', { maximumFractionDigits: 3, useGrouping: false });
+}
+function ltr(s) { return '‎' + s + '‎'; }
+function safeName(n, max) {
+  n = String(n || '').replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
+  if (n.length > max) n = n.slice(0, max - 1).trim() + '…';
+  return n || '-';
+}
+function daysAfterAr(d) {
+  if (d === 0) return 'اليوم';
+  if (d === 1) return 'غداً';
+  if (d === 2) return 'بعد يومين';
+  return d <= 10 ? 'بعد ' + d + ' أيام' : 'بعد ' + d + ' يوماً';
+}
+function daysAgoAr(d) {
+  if (d === 1) return 'أمس';
+  if (d === 2) return 'قبل يومين';
+  return d <= 10 ? 'قبل ' + d + ' أيام' : 'قبل ' + d + ' يوماً';
+}
+var SECTION_TITLES = {
+  out: 'نفد من المخزون', low: 'مخزون منخفض', expired: 'منتهي الصلاحية', expSoon: 'قريب الانتهاء'
+};
+var SECTION_ORDER = ['out', 'low', 'expired', 'expSoon'];
+
+function alertLine(a, kind, maxName) {
+  var nm = safeName(a.name, maxName), u = a.unit && a.unit !== 'pcs' ? ' ' + a.unit : '';
+  if (kind === 'out') return '• ' + nm + ' — الكمية 0' + u;
+  if (kind === 'low') return '• ' + nm + ' — المتبقي ' + fmtQty(a.qty) + u + ' (الحد الأدنى ' + fmtQty(a.minQty) + ')';
+  if (kind === 'expired') return '• ' + nm + ' — ' + fmtQty(a.expiredQty) + u + ' انتهت ' + ltr(a.expiredDate) + ' (' + daysAgoAr(a.expiredAgo) + ')';
+  return '• ' + nm + ' — ' + fmtQty(a.soonQty) + u + ' تنتهي ' + ltr(a.soonDate) + ' (' + daysAfterAr(a.soonDays) + ')';
+}
+
+/* returns { text, shown, more, total, encodedLength } ; text '' when there is nothing to report.
+   opts.maxEncoded = max length of encodeURIComponent(text) (default 6000; floor ~1900 = header + 1 line per section) */
+function buildAlertMessageDetailed(alerts, shopName, today, opts) {
+  opts = opts || {};
+  var maxEnc = opts.maxEncoded || 6000, maxName = opts.maxName || 40;
+  alerts = alerts || [];
+  if (!alerts.length) return { text: '', shown: 0, more: 0, total: 0, encodedLength: 0 };
+  var counts = alertCounts(alerts);
+  var sections = SECTION_ORDER.map(function (k) {
+    var lines = alerts.filter(function (a) { return a.flags[k]; })
+      .map(function (a) { return alertLine(a, k, maxName); });
+    return { key: k, lines: lines };
+  }).filter(function (s) { return s.lines.length; });
+  var total = 0; sections.forEach(function (s) { total += s.lines.length; });
+
+  var shop = safeName(shopName || '', 50);
+  var head = '*تنبيهات المخزون' + (shopName ? ' — ' + shop : '') + '*\nالتاريخ: ' + ltr(today) + '\n';
+  var parts = [];
+  if (counts.out) parts.push('نفد ' + counts.out);
+  if (counts.low) parts.push('منخفض ' + counts.low);
+  if (counts.expired) parts.push('منتهي ' + counts.expired);
+  if (counts.expSoon) parts.push('قريب الانتهاء ' + counts.expSoon);
+  head += 'الملخص: ' + parts.join(' · ') + '\n';
+
+  function render(shownCounts) {
+    var shown = 0, txt = head;
+    sections.forEach(function (s, i) {
+      var n = shownCounts[i];
+      if (!n) return;
+      txt += '\n*' + SECTION_TITLES[s.key] + ' (' + s.lines.length + ')*\n' + s.lines.slice(0, n).join('\n') + '\n';
+      shown += n;
+    });
+    var more = total - shown;
+    if (more > 0) txt += '\n… و' + more + ' تنبيه آخر. افتح التطبيق لعرض الكل.';
+    return { text: txt.replace(/\n+$/, ''), shown: shown, more: more };
+  }
+  var cnt = sections.map(function () { return 1; });   // every section keeps at least its first line
+  var best = render(cnt);
+  var go = true;
+  while (go) {
+    go = false;
+    for (var i = 0; i < sections.length; i++) {
+      if (cnt[i] < sections[i].lines.length) {
+        var trial = cnt.slice(); trial[i]++;
+        var r = render(trial);
+        if (encodeURIComponent(r.text).length <= maxEnc) { cnt = trial; best = r; go = true; }
+        else { go = false; i = sections.length; }       // stop at the first line that does not fit
+      }
+    }
+  }
+  best.total = total;
+  best.encodedLength = encodeURIComponent(best.text).length;
+  return best;
+}
+function buildAlertMessageArabic(alerts, shopName, today, opts) {
+  return buildAlertMessageDetailed(alerts, shopName, today, opts).text;
+}
+
+/* Iraqi number -> wa.me digits (same rules as the app's normPhone) */
+function normPhoneIQ(p) {
+  var d = toWestern(p).replace(/\D/g, '');
+  if (d.indexOf('00') === 0) d = d.slice(2);
+  else if (d.charAt(0) === '0') d = '964' + d.slice(1);
+  else if (d.length === 10 && d.charAt(0) === '7') d = '964' + d;
+  return d;
+}
+function waLink(number, text) {
+  var n = normPhoneIQ(number || '');
+  return 'https://wa.me/' + n + '?text=' + encodeURIComponent(text);
+}
+
+/* ---------- duplicate detection (Arabic-aware) ---------- */
+function normName(s) {
+  return toWestern(s).toLowerCase()
+    .replace(/[ً-ٰٟـ]/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^a-z0-9؀-ۿ]+/g, '');
+}
+function findDuplicate(items, name, barcode, exceptId) {
+  var n = normName(name), b = String(toWestern(barcode || '')).replace(/\s+/g, '');
+  for (var i = 0; i < (items || []).length; i++) {
+    var it = items[i];
+    if (!it || it.id === exceptId) continue;
+    if (b && String(it.barcode || '') === b) return it;
+    if (n && normName(it.name) === n) return it;
+  }
+  return null;
+}
+
+/* ---------- permissions (client-side only; NOT real security with the current open rules) ---------- */
+var ADMIN_ONLY = ['price', 'cost', 'minQty', 'warnDays', 'off', 'name', 'unit', 'barcode', 'cat'];
+var STOCK_FIELDS = ['qty', 'lots', 'hist', 'upd', 'updBy', 'updById'];
+/* role: 'admin' | 'cashier' ; staff accounts off -> pass 'admin' (same as the app's isAdmin()) */
+function can(role, action, settings) {
+  var S = getInvSettings(settings);
+  if (role === 'admin') return true;
+  if (role !== 'cashier') return false;
+  switch (action) {
+    case 'view': case 'receive': case 'use': case 'add': return true;
+    case 'setCount': return S.cashierCount;
+    default: return false;  // delete, editPrice, editMin, editExpiryRules, archive, rename, settings, restore, import
+  }
+}
+function changedFields(a, b) {
+  var keys = {}, out = [];
+  Object.keys(a || {}).concat(Object.keys(b || {})).forEach(function (k) { keys[k] = 1; });
+  Object.keys(keys).forEach(function (k) { if (JSON.stringify((a || {})[k]) !== JSON.stringify((b || {})[k])) out.push(k); });
+  return out;
+}
+/* before a save: which changed fields is this role not allowed to touch? */
+function guardItemChange(role, oldItem, newItem, settings) {
+  if (role === 'admin') return { ok: true, forbidden: [] };
+  var forbidden = [];
+  var cf = changedFields(normItem(oldItem || {}), normItem(newItem));
+  var creating = !oldItem;
+  cf.forEach(function (k) {
+    if (k === 'id' || k === 'created' || k === 'v') return;
+    if (STOCK_FIELDS.indexOf(k) >= 0) return;
+    if (creating && ['name', 'unit', 'barcode', 'cat'].indexOf(k) >= 0) return;
+    forbidden.push(k);
+  });
+  if (!creating && !can(role, 'view', settings)) forbidden.push('*');
+  return { ok: forbidden.length === 0, forbidden: forbidden };
+}
+
+var API = {
+  VERSION: VERSION, MAX_LOTS: MAX_LOTS, MAX_HIST: MAX_HIST, URGENT_DAYS: URGENT_DAYS,
+  toWestern: toWestern, parseQty: parseQty, parseYMD: parseYMD, normDate: normDate, daysUntil: daysUntil,
+  getInvSettings: getInvSettings, normItem: normItem, newItem: newItem,
+  receive: receive, use: use, setCount: setCount,
+  itemStatus: itemStatus, alertList: alertList, alertCounts: alertCounts,
+  buildAlertMessageArabic: buildAlertMessageArabic, buildAlertMessageDetailed: buildAlertMessageDetailed,
+  normPhoneIQ: normPhoneIQ, waLink: waLink, normName: normName, findDuplicate: findDuplicate,
+  can: can, guardItemChange: guardItemChange, changedFields: changedFields, sumLots: sumLots
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = API;
+else root.InvLogic = API;
+})(typeof window !== 'undefined' ? window : this);
+
+const IL=window.InvLogic;
 const KEY='supermarket_debt_book_v1';
 const I18N={
-en:{title:'Customer Debt Book',home:'Dashboard',customers:'Customers',addCustomer:'+ New customer',search:'Search name or phone…',all:'All customers',withDebt:'With debt only',noCustomers:'No customers yet. Tap “New customer” to add one.',name:'Full name',phone:'Phone',address:'Address / notes',creditLimit:'Credit limit (no purchases beyond it)',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',addDebt:'+ Add debt',receivePayment:'Receive payment',amount:'Amount',date:'Date',note:'Note / items bought',balance:'Balance',settled:'Settled',totalOwed:'Total owed to us',debtors:'Customers with debt',customersCount:'Total customers',topDebtors:'Biggest debts',recent:'Recent activity',statement:'Statement',menu:'Menu ⋮',backup:'Download backup',restore:'Restore backup',exportCsv:'Export balances (CSV)',exportTx:'Export all transactions (CSV)',settings:'Shop settings',shopName:'Shop name',currency:'Currency',language:'العربية',confirmDelCustomer:'Delete this customer and all their records?',confirmDelTx:'Delete this entry?',overLimit:'This will exceed the customer’s credit limit. Continue?',debt:'Debt',payment:'Payment',running:'Balance',back:'← Back',noTx:'No entries yet.',required:'Name and a valid amount are required.',restoreOk:'Backup restored.',restoreBad:'Invalid backup file.',payFull:'Pay full balance',phoneLbl:'Phone',limitLbl:'Limit',newCustomer:'New customer',editCustomer:'Edit customer',printedOn:'Printed on',noActivity:'No activity yet.',close:'Close',confirmRestore:'This replaces all current data. Continue?',products:'Products',staff:'Staff',logout:'Log out',login:'Log in',pin:'PIN (4+ digits)',role:'Role',admin:'Admin',cashier:'Cashier',wrongPin:'Wrong PIN.',selectStaff:'Select your name',addStaffFirst:'The first account must be Admin. After saving, login will be required on every start.',items:'Items',item:'Item',qty:'Qty',price:'Price',add:'Add',productsHint:'Saved prices auto-fill when you type the item name in a debt.',reminder:'Send reminder',whatsapp:'WhatsApp',sms:'SMS',copy:'Copy text',copied:'Copied.',reminderTpl:'Hello {name}, a friendly reminder from {shop}: your outstanding balance is {amt}. Thank you.',shopFallback:'our supermarket',noPhone:'This customer has no phone number.',by:'By',pinShort:'PIN must be at least 4 digits.',lastAdmin:'You cannot delete or demote the last Admin.',confirmDelStaff:'Delete this staff account?',remindOn:'Remind on (date)',repeat:'Repeat every',repeatHint:'days (0 = only once)',days:'days',dueReminders:'Reminders due',upcoming:'Upcoming reminders',nextReminder:'Next reminder',sendNow:'Send',snooze:'Tomorrow',skip:'Dismiss',overdue:'overdue',remindCollect:'Remind me to collect on (optional)',importWa:'Paste WhatsApp messages',impHelp:'One message per line: customer name and amount, e.g. “Ahmed Ali 12500”. You can also load an exported WhatsApp chat (.txt). Add “paid” to a line to record a payment.',impPlace:'Ahmed Ali 12500\nSara Hassan 5000',readMsgs:'Read messages',loadFile:'Load chat file (.txt)',impPreview:'Review before adding',addSelected:'Add selected',impMatch:'existing customer',impNew:'new customer',impSimilar:'similar name – check',impChoose:'choose customer',impDup:'already imported',skippedLines:'lines skipped (no name/amount)',impNone:'Nothing readable found. Use “name amount”, e.g. Ahmed Ali 12500.',impDone:'entries added',newOpt:'New customer',chooseOpt:'— choose —',viaWa:'WhatsApp',saveFail:'Could not save. ',cloudSlow:'Cannot reach your saved data yet. Check your connection.',yes:'Yes, continue',copyManual:'Text selected. Press and hold it, then tap Copy.',dlFallback:'Your phone could not save a file. Copy this text and keep it somewhere safe.',quick:'⚡ Quick add',phoneBad:'Phone must be 10 or 11 digits (numbers only).',capEntry:'Over your per-entry limit',capDay:'Over your daily limit',capDayLeft:'Daily limit left',capEntryShort:'per entry',capDayShort:'per day',capEntryLbl:'Max per entry (empty = none)',capDayLbl:'Max per day (empty = none)',capCashierOnly:'Limits apply to cashiers only. Admins have no limits.',pinKeep:'leave empty to keep',reqApproval:'Send for admin approval',reqSent:'Sent to an admin for approval',pendTitle:'Waiting for approval',pendBy:'requested by',approve:'Approve',reject:'Reject',cancelReq:'Cancel request',approved:'Approved and added',rejected:'Request removed',reason_limit:'customer credit limit',reason_maxEntry:'per-entry limit',reason_maxDay:'daily limit',appBy:'Approved by',todayDebts:'Debts today',todayPays:'Payments today',nearLimit:'Near credit limit',dailyReport:'Daily report',sortDebt:'Highest debt',sortName:'Name A–Z',sortRecent:'Latest activity',lastEntry:'Last entry',undoLast:'Undo',undone:'Entry removed',qLineLbl:'Type it in one line',qLinePh:'Name amount debt/payment — e.g. Ahmed 5000 debt',qLineAdd:'Add',qLineBad:'Could not read it. Write: name, amount, then debt or payment.',qLineAmb:'Several customers match this name. Pick one below.',qLineSim:'Add to existing customer',qLineNew:'New customer. Create and add',qCustomer:'Customer',qTypeName:'Type or pick a name',qAmount:'Amount',qDate:'Date',qToday:'Today',newBalance:'New balance',remaining:'Remaining',noLimit:'No credit limit',limitFull:'Credit limit reached. No more purchases until the customer pays.',limitOver:'Not allowed: over the limit by',limitMax:'Most you can add now:',todayEntries:'Today’s entries',debtsToday:'Debts today',defLimit:'Default credit limit (0 = none)',limitBlock:'Blocked: credit limit reached.',limitBlockedTag:'over limit – blocked',qAdded:'Saved',qPickFirst:'Pick a customer from the list',saveDebt:'Save debt',savePay:'Save payment',limitFullShort:'limit reached',ovrLabel:'Admin override: allow this purchase above the limit',ovrAdminOnly:'Only an admin can allow this.',ovrTag:'Above limit – admin override'},
-ar:{title:'دفتر ديون الزبائن',home:'الرئيسية',customers:'الزبائن',addCustomer:'+ زبون جديد',search:'ابحث بالاسم أو الهاتف…',all:'كل الزبائن',withDebt:'المدينون فقط',noCustomers:'لا يوجد زبائن بعد. اضغط «زبون جديد» للإضافة.',name:'الاسم الكامل',phone:'الهاتف',address:'العنوان / ملاحظات',creditLimit:'سقف الدين (لا مشتريات بعده)',save:'حفظ',cancel:'إلغاء',del:'حذف',edit:'تعديل',addDebt:'+ إضافة دين',receivePayment:'استلام دفعة',amount:'المبلغ',date:'التاريخ',note:'ملاحظة / المواد المشتراة',balance:'الرصيد',settled:'مسدّد',totalOwed:'إجمالي الديون لنا',debtors:'زبائن عليهم دين',customersCount:'إجمالي الزبائن',topDebtors:'أكبر الديون',recent:'آخر الحركات',statement:'كشف حساب',menu:'القائمة ⋮',backup:'تنزيل نسخة احتياطية',restore:'استرجاع نسخة احتياطية',exportCsv:'تصدير الأرصدة (CSV)',exportTx:'تصدير كل الحركات (CSV)',settings:'إعدادات المتجر',shopName:'اسم المتجر',currency:'العملة',language:'English',confirmDelCustomer:'حذف هذا الزبون وكل سجلاته؟',confirmDelTx:'حذف هذه الحركة؟',overLimit:'سيتجاوز هذا سقف الدين للزبون. هل تريد المتابعة؟',debt:'دين',payment:'دفعة',running:'الرصيد',back:'→ رجوع',noTx:'لا توجد حركات بعد.',required:'الاسم والمبلغ الصحيح مطلوبان.',restoreOk:'تم استرجاع النسخة.',restoreBad:'ملف النسخة غير صالح.',payFull:'تسديد كامل الرصيد',phoneLbl:'الهاتف',limitLbl:'السقف',newCustomer:'زبون جديد',editCustomer:'تعديل الزبون',printedOn:'تاريخ الطباعة',noActivity:'لا توجد حركات بعد.',close:'إغلاق',confirmRestore:'سيستبدل هذا كل البيانات الحالية. متابعة؟',products:'المنتجات',staff:'الموظفون',logout:'تسجيل الخروج',login:'تسجيل الدخول',pin:'الرمز السري (4 أرقام أو أكثر)',role:'الصلاحية',admin:'مدير',cashier:'كاشير',wrongPin:'الرمز السري خاطئ.',selectStaff:'اختر اسمك',addStaffFirst:'أول حساب يجب أن يكون مديراً. بعد الحفظ سيُطلب تسجيل الدخول عند كل تشغيل.',items:'المواد',item:'المادة',qty:'الكمية',price:'السعر',add:'إضافة',productsHint:'الأسعار المحفوظة تظهر تلقائياً عند كتابة اسم المادة في الدين.',reminder:'إرسال تذكير',whatsapp:'واتساب',sms:'رسالة SMS',copy:'نسخ النص',copied:'تم النسخ.',reminderTpl:'مرحباً {name}، تذكير ودي من {shop}: رصيدك المستحق هو {amt}. شكراً لك.',shopFallback:'السوبرماركت',noPhone:'لا يوجد رقم هاتف لهذا الزبون.',by:'بواسطة',pinShort:'الرمز السري يجب أن يكون 4 أرقام على الأقل.',lastAdmin:'لا يمكن حذف أو تخفيض آخر مدير.',confirmDelStaff:'حذف حساب هذا الموظف؟',remindOn:'تذكير في تاريخ',repeat:'كرّر كل',repeatHint:'يوم (0 = مرة واحدة)',days:'يوم',dueReminders:'تذكيرات مستحقة',upcoming:'تذكيرات قادمة',nextReminder:'التذكير القادم',sendNow:'إرسال',snooze:'غداً',skip:'تجاهل',overdue:'متأخر',remindCollect:'ذكّرني بالتحصيل في (اختياري)',importWa:'لصق رسائل واتساب',impHelp:'رسالة واحدة في كل سطر: اسم الزبون والمبلغ، مثل «أحمد علي 12500». يمكنك أيضاً تحميل محادثة واتساب مصدّرة (.txt). أضف كلمة «دفع» للسطر لتسجيل دفعة.',impPlace:'أحمد علي 12500\nسارة حسن 5000',readMsgs:'قراءة الرسائل',loadFile:'تحميل ملف المحادثة (.txt)',impPreview:'راجع قبل الإضافة',addSelected:'إضافة المحدد',impMatch:'زبون موجود',impNew:'زبون جديد',impSimilar:'اسم مشابه – تحقق',impChoose:'اختر الزبون',impDup:'مستورد سابقاً',skippedLines:'أسطر تم تجاهلها (بدون اسم/مبلغ)',impNone:'لم يتم العثور على شيء مقروء. استخدم «الاسم المبلغ» مثل أحمد علي 12500.',impDone:'حركة تمت إضافتها',newOpt:'زبون جديد',chooseOpt:'— اختر —',viaWa:'واتساب',saveFail:'تعذر الحفظ. ',cloudSlow:'لا يمكن الوصول إلى بياناتك المحفوظة بعد. تحقق من الاتصال.',yes:'نعم، تابع',copyManual:'تم تحديد النص. اضغط مطولاً ثم انسخ.',dlFallback:'تعذر حفظ الملف على هاتفك. انسخ هذا النص واحفظه في مكان آمن.',quick:'⚡ إضافة سريعة',phoneBad:'رقم الهاتف يجب أن يكون 10 أو 11 رقماً (أرقام فقط).',capEntry:'يتجاوز حدك لكل عملية',capDay:'يتجاوز حدك اليومي',capDayLeft:'المتبقي من الحد اليومي',capEntryShort:'لكل عملية',capDayShort:'يومياً',capEntryLbl:'أقصى مبلغ للعملية (فارغ = بدون)',capDayLbl:'أقصى مبلغ يومياً (فارغ = بدون)',capCashierOnly:'الحدود تنطبق على الكاشير فقط. المدير بدون حدود.',pinKeep:'اتركه فارغاً للإبقاء',reqApproval:'إرسال للمدير للموافقة',reqSent:'تم الإرسال للمدير للموافقة',pendTitle:'بانتظار الموافقة',pendBy:'بطلب من',approve:'موافقة',reject:'رفض',cancelReq:'إلغاء الطلب',approved:'تمت الموافقة والإضافة',rejected:'تم حذف الطلب',reason_limit:'سقف دين الزبون',reason_maxEntry:'الحد لكل عملية',reason_maxDay:'الحد اليومي',appBy:'وافق عليه',todayDebts:'ديون اليوم',todayPays:'تسديدات اليوم',nearLimit:'قريب من السقف',dailyReport:'تقرير اليوم',sortDebt:'الأعلى ديناً',sortName:'الاسم أ–ي',sortRecent:'آخر حركة',lastEntry:'آخر إدخال',undoLast:'تراجع',undone:'تم حذف الإدخال',qLineLbl:'اكتب في سطر واحد',qLinePh:'الاسم المبلغ دين/تسديد — مثال: محمد 5000 دين',qLineAdd:'إضافة',qLineBad:'لم أفهم الرسالة. اكتب: الاسم، المبلغ، ثم دين أو تسديد.',qLineAmb:'عدة زبائن بهذا الاسم. اختر واحداً من القائمة أدناه.',qLineSim:'إضافة إلى الزبون الموجود',qLineNew:'زبون جديد. إنشاء وإضافة',qCustomer:'الزبون',qTypeName:'اكتب أو اختر الاسم',qAmount:'المبلغ',qDate:'التاريخ',qToday:'اليوم',newBalance:'الرصيد الجديد',remaining:'المتبقي',noLimit:'بدون سقف دين',limitFull:'تم الوصول إلى سقف الدين. لا مشتريات أخرى حتى يسدد الزبون.',limitOver:'غير مسموح: يتجاوز السقف بمقدار',limitMax:'أقصى مبلغ يمكن إضافته الآن:',todayEntries:'حركات اليوم',debtsToday:'ديون اليوم',defLimit:'سقف الدين الافتراضي (0 = بدون)',limitBlock:'ممنوع: تم الوصول إلى سقف الدين.',limitBlockedTag:'يتجاوز السقف – ممنوع',qAdded:'تم الحفظ',qPickFirst:'اختر زبوناً من القائمة',saveDebt:'حفظ الدين',savePay:'حفظ الدفعة',limitFullShort:'بلغ السقف',ovrLabel:'تجاوز بإذن المدير: السماح بهذه المشتريات فوق السقف',ovrAdminOnly:'فقط المدير يستطيع السماح بذلك.',ovrTag:'فوق السقف – بإذن المدير'}
+en:{title:'Customer Debt Book',home:'Dashboard',customers:'Customers',addCustomer:'+ New customer',search:'Search name or phone…',all:'All customers',withDebt:'With debt only',noCustomers:'No customers yet. Tap “New customer” to add one.',name:'Full name',phone:'Phone',address:'Address / notes',creditLimit:'Credit limit (no purchases beyond it)',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',addDebt:'+ Add debt',receivePayment:'Receive payment',amount:'Amount',date:'Date',note:'Note / items bought',balance:'Balance',settled:'Settled',totalOwed:'Total owed to us',debtors:'Customers with debt',customersCount:'Total customers',topDebtors:'Biggest debts',recent:'Recent activity',statement:'Statement',menu:'Menu ⋮',backup:'Download backup',restore:'Restore backup',exportCsv:'Export balances (CSV)',exportTx:'Export all transactions (CSV)',settings:'Shop settings',shopName:'Shop name',currency:'Currency',language:'العربية',confirmDelCustomer:'Delete this customer and all their records?',confirmDelTx:'Delete this entry?',overLimit:'This will exceed the customer’s credit limit. Continue?',debt:'Debt',payment:'Payment',running:'Balance',back:'← Back',noTx:'No entries yet.',required:'Name and a valid amount are required.',restoreOk:'Backup restored.',restoreBad:'Invalid backup file.',payFull:'Pay full balance',phoneLbl:'Phone',limitLbl:'Limit',newCustomer:'New customer',editCustomer:'Edit customer',printedOn:'Printed on',noActivity:'No activity yet.',close:'Close',confirmRestore:'This replaces all current data. Continue?',products:'Products',staff:'Staff',logout:'Log out',login:'Log in',pin:'PIN (4+ digits)',role:'Role',admin:'Admin',cashier:'Cashier',wrongPin:'Wrong PIN.',selectStaff:'Select your name',addStaffFirst:'The first account must be Admin. After saving, login will be required on every start.',items:'Items',item:'Item',qty:'Qty',price:'Price',add:'Add',productsHint:'Saved prices auto-fill when you type the item name in a debt.',reminder:'Send reminder',whatsapp:'WhatsApp',sms:'SMS',copy:'Copy text',copied:'Copied.',reminderTpl:'Hello {name}, a friendly reminder from {shop}: your outstanding balance is {amt}. Thank you.',shopFallback:'our supermarket',noPhone:'This customer has no phone number.',by:'By',pinShort:'PIN must be at least 4 digits.',lastAdmin:'You cannot delete or demote the last Admin.',confirmDelStaff:'Delete this staff account?',remindOn:'Remind on (date)',repeat:'Repeat every',repeatHint:'days (0 = only once)',days:'days',dueReminders:'Reminders due',upcoming:'Upcoming reminders',nextReminder:'Next reminder',sendNow:'Send',snooze:'Tomorrow',skip:'Dismiss',overdue:'overdue',remindCollect:'Remind me to collect on (optional)',importWa:'Paste WhatsApp messages',impHelp:'One message per line: customer name and amount, e.g. “Ahmed Ali 12500”. You can also load an exported WhatsApp chat (.txt). Add “paid” to a line to record a payment.',impPlace:'Ahmed Ali 12500\nSara Hassan 5000',readMsgs:'Read messages',loadFile:'Load chat file (.txt)',impPreview:'Review before adding',addSelected:'Add selected',impMatch:'existing customer',impNew:'new customer',impSimilar:'similar name – check',impChoose:'choose customer',impDup:'already imported',skippedLines:'lines skipped (no name/amount)',impNone:'Nothing readable found. Use “name amount”, e.g. Ahmed Ali 12500.',impDone:'entries added',newOpt:'New customer',chooseOpt:'— choose —',viaWa:'WhatsApp',saveFail:'Could not save. ',cloudSlow:'Cannot reach your saved data yet. Check your connection.',yes:'Yes, continue',copyManual:'Text selected. Press and hold it, then tap Copy.',dlFallback:'Your phone could not save a file. Copy this text and keep it somewhere safe.',quick:'⚡ Quick add',navStock:'Stock',stkSearch:'Search item…',fAll:'All',fLow:'Low',fOut:'Out',fSoon:'Expiring',fExp:'Expired',sAttn:'Needs attention first',sName:'Name A–Z',sQty:'Lowest stock first',sExp:'Nearest expiry first',stkNew:'+ New item',stkSend:'Send alerts to owner',stkShowMore:'Show more',stkRowExp:'Exp {date} · {when}',stkNoExp:'No expiry date',tOk:'In stock',tLow:'Low',tOut:'Out of stock',tSoon:'Expiring soon',tExp:'Expired',dToday:'today',dTomorrow:'tomorrow',dIn:'in {n} days',dIn2:'in 2 days',dInMany:'in {n} days',dYesterday:'yesterday',dAgo:'{n} days ago',dAgo2:'2 days ago',dAgoMany:'{n} days ago',uPiece:'pcs',uPack:'pack',uBox:'box',uCarton:'carton',uKg:'kg',uLitre:'litre',stkEmptyAdmin:'No items yet. Tap “New item” to add your first one.',stkNoMatch:'No items match your search.',stkNoneHere:'Nothing here. All good.',stkNoAlerts:'No stock alerts right now.',stkInStock:'In stock',stkLevel:'Low-stock level: {n} {unit}',stkBatches:'Stock by expiry date',stkUse:'− Used / sold',stkRecv:'+ Receive stock',stkSetCount:'Set count',stkRecvQty:'Quantity received',stkUseQty:'Quantity used / sold',stkCounted:'Counted quantity',stkExpLbl:'Expiry date of this stock (leave empty if none)',stkAfter:'After: {a} → {b} {unit}',stkHistory:'Recent changes',stkNoHistory:'No changes yet.',stkMvIn:'Received',stkMvOut:'Used / sold',stkMvSet:'Count set',stkAdjOk:'{name}: {n} {unit} in stock',stkUndone:'Change undone',stkPrice:'Price',stkFillExp:'Remove expired ({n})',stkNewTitle:'New item',stkEditTitle:'Edit item',stkName:'Item name',stkUnit:'Unit',stkQtyNow:'Quantity now (optional)',stkQtyLocked:'In stock: {n} {unit}. To change it use Used / Receive / Set count.',stkMinLbl:'Low-stock level (alert at or below)',stkMinHint:'Empty = shop default ({n}). 0 = no low-stock alert.',stkOpenExp:'Expiry date of the current stock (optional)',stkWarnLbl:'Warn before expiry (days)',stkWarnHint:'Empty = shop default ({n} days)',stkPriceLbl:'Selling price (optional)',stkBarcode:'Barcode (optional)',stkDelAsk:'Delete this item and its stock history?',stkDeleted:'Item deleted',stkSaved:'Saved',stkSaveMore:'Save & add another',stkNameReq:'Enter the item name.',stkNameDup:'This item already exists',stkQtyBad:'Enter a quantity greater than zero.',stkCountBad:'Enter the counted quantity (0 or more).',stkQtyWhole:'This unit only accepts whole numbers.',stkMoreThanStock:'Only {n} {unit} in stock.',stkExpBad:'Enter a valid expiry date.',stkExpPastAsk:'This expiry date has already passed. Save anyway?',stkMinBad:'Low-stock level must be 0 or more.',stkWarnBad:'Days must be between 1 and 365.',stkLotLimit:'Too many different expiry dates for this item. Use Set count to tidy up.',stkLimitWarn:'You have {n} items. The free plan works best up to about 1,000 items.',stkLimitMax:'Item limit reached (1,500). Delete unused items first.',stkNoPerm:'Only an admin can do this.',stkAlerts:'Stock alerts',stkMore:'+ {n} more',stkViewAll:'View all',stkSendShort:'Send to owner',stkMsgTitle:'Stock alerts for the owner',stkOwnerLine:'Owner WhatsApp: {n}',stkOwnerMissing:'Owner number is not saved. You will choose the contact in WhatsApp.',stkSetOwner:'Set owner number',stkOwnerLbl:'Owner WhatsApp number',stkWarnDefLbl:'Default expiry warning (days)',stkMinDefLbl:'Default low-stock level (0 = none)',stkCashCount:'Cashiers can do stock counts',stkAlertToast:'📦 {n} stock alerts — see the Stock tab',stkAriaFilters:'Filter stock',stkAriaMinus:'Decrease quantity',stkAriaPlus:'Increase quantity',stkAriaOpen:'Open {name}',phoneBad:'Phone must be 10 or 11 digits (numbers only).',capEntry:'Over your per-entry limit',capDay:'Over your daily limit',capDayLeft:'Daily limit left',capEntryShort:'per entry',capDayShort:'per day',capEntryLbl:'Max per entry (empty = none)',capDayLbl:'Max per day (empty = none)',capCashierOnly:'Limits apply to cashiers only. Admins have no limits.',pinKeep:'leave empty to keep',reqApproval:'Send for admin approval',reqSent:'Sent to an admin for approval',pendTitle:'Waiting for approval',pendBy:'requested by',approve:'Approve',reject:'Reject',cancelReq:'Cancel request',approved:'Approved and added',rejected:'Request removed',reason_limit:'customer credit limit',reason_maxEntry:'per-entry limit',reason_maxDay:'daily limit',appBy:'Approved by',todayDebts:'Debts today',todayPays:'Payments today',nearLimit:'Near credit limit',dailyReport:'Daily report',sortDebt:'Highest debt',sortName:'Name A–Z',sortRecent:'Latest activity',lastEntry:'Last entry',undoLast:'Undo',undone:'Entry removed',qLineLbl:'Type it in one line',qLinePh:'Name amount debt/payment — e.g. Ahmed 5000 debt',qLineAdd:'Add',qLineBad:'Could not read it. Write: name, amount, then debt or payment.',qLineAmb:'Several customers match this name. Pick one below.',qLineSim:'Add to existing customer',qLineNew:'New customer. Create and add',qCustomer:'Customer',qTypeName:'Type or pick a name',qAmount:'Amount',qDate:'Date',qToday:'Today',newBalance:'New balance',remaining:'Remaining',noLimit:'No credit limit',limitFull:'Credit limit reached. No more purchases until the customer pays.',limitOver:'Not allowed: over the limit by',limitMax:'Most you can add now:',todayEntries:'Today’s entries',debtsToday:'Debts today',defLimit:'Default credit limit (0 = none)',limitBlock:'Blocked: credit limit reached.',limitBlockedTag:'over limit – blocked',qAdded:'Saved',qPickFirst:'Pick a customer from the list',saveDebt:'Save debt',savePay:'Save payment',limitFullShort:'limit reached',ovrLabel:'Admin override: allow this purchase above the limit',ovrAdminOnly:'Only an admin can allow this.',ovrTag:'Above limit – admin override'},
+ar:{title:'دفتر ديون الزبائن',home:'الرئيسية',customers:'الزبائن',addCustomer:'+ زبون جديد',search:'ابحث بالاسم أو الهاتف…',all:'كل الزبائن',withDebt:'المدينون فقط',noCustomers:'لا يوجد زبائن بعد. اضغط «زبون جديد» للإضافة.',name:'الاسم الكامل',phone:'الهاتف',address:'العنوان / ملاحظات',creditLimit:'سقف الدين (لا مشتريات بعده)',save:'حفظ',cancel:'إلغاء',del:'حذف',edit:'تعديل',addDebt:'+ إضافة دين',receivePayment:'استلام دفعة',amount:'المبلغ',date:'التاريخ',note:'ملاحظة / المواد المشتراة',balance:'الرصيد',settled:'مسدّد',totalOwed:'إجمالي الديون لنا',debtors:'زبائن عليهم دين',customersCount:'إجمالي الزبائن',topDebtors:'أكبر الديون',recent:'آخر الحركات',statement:'كشف حساب',menu:'القائمة ⋮',backup:'تنزيل نسخة احتياطية',restore:'استرجاع نسخة احتياطية',exportCsv:'تصدير الأرصدة (CSV)',exportTx:'تصدير كل الحركات (CSV)',settings:'إعدادات المتجر',shopName:'اسم المتجر',currency:'العملة',language:'English',confirmDelCustomer:'حذف هذا الزبون وكل سجلاته؟',confirmDelTx:'حذف هذه الحركة؟',overLimit:'سيتجاوز هذا سقف الدين للزبون. هل تريد المتابعة؟',debt:'دين',payment:'دفعة',running:'الرصيد',back:'→ رجوع',noTx:'لا توجد حركات بعد.',required:'الاسم والمبلغ الصحيح مطلوبان.',restoreOk:'تم استرجاع النسخة.',restoreBad:'ملف النسخة غير صالح.',payFull:'تسديد كامل الرصيد',phoneLbl:'الهاتف',limitLbl:'السقف',newCustomer:'زبون جديد',editCustomer:'تعديل الزبون',printedOn:'تاريخ الطباعة',noActivity:'لا توجد حركات بعد.',close:'إغلاق',confirmRestore:'سيستبدل هذا كل البيانات الحالية. متابعة؟',products:'المنتجات',staff:'الموظفون',logout:'تسجيل الخروج',login:'تسجيل الدخول',pin:'الرمز السري (4 أرقام أو أكثر)',role:'الصلاحية',admin:'مدير',cashier:'كاشير',wrongPin:'الرمز السري خاطئ.',selectStaff:'اختر اسمك',addStaffFirst:'أول حساب يجب أن يكون مديراً. بعد الحفظ سيُطلب تسجيل الدخول عند كل تشغيل.',items:'المواد',item:'المادة',qty:'الكمية',price:'السعر',add:'إضافة',productsHint:'الأسعار المحفوظة تظهر تلقائياً عند كتابة اسم المادة في الدين.',reminder:'إرسال تذكير',whatsapp:'واتساب',sms:'رسالة SMS',copy:'نسخ النص',copied:'تم النسخ.',reminderTpl:'مرحباً {name}، تذكير ودي من {shop}: رصيدك المستحق هو {amt}. شكراً لك.',shopFallback:'السوبرماركت',noPhone:'لا يوجد رقم هاتف لهذا الزبون.',by:'بواسطة',pinShort:'الرمز السري يجب أن يكون 4 أرقام على الأقل.',lastAdmin:'لا يمكن حذف أو تخفيض آخر مدير.',confirmDelStaff:'حذف حساب هذا الموظف؟',remindOn:'تذكير في تاريخ',repeat:'كرّر كل',repeatHint:'يوم (0 = مرة واحدة)',days:'يوم',dueReminders:'تذكيرات مستحقة',upcoming:'تذكيرات قادمة',nextReminder:'التذكير القادم',sendNow:'إرسال',snooze:'غداً',skip:'تجاهل',overdue:'متأخر',remindCollect:'ذكّرني بالتحصيل في (اختياري)',importWa:'لصق رسائل واتساب',impHelp:'رسالة واحدة في كل سطر: اسم الزبون والمبلغ، مثل «أحمد علي 12500». يمكنك أيضاً تحميل محادثة واتساب مصدّرة (.txt). أضف كلمة «دفع» للسطر لتسجيل دفعة.',impPlace:'أحمد علي 12500\nسارة حسن 5000',readMsgs:'قراءة الرسائل',loadFile:'تحميل ملف المحادثة (.txt)',impPreview:'راجع قبل الإضافة',addSelected:'إضافة المحدد',impMatch:'زبون موجود',impNew:'زبون جديد',impSimilar:'اسم مشابه – تحقق',impChoose:'اختر الزبون',impDup:'مستورد سابقاً',skippedLines:'أسطر تم تجاهلها (بدون اسم/مبلغ)',impNone:'لم يتم العثور على شيء مقروء. استخدم «الاسم المبلغ» مثل أحمد علي 12500.',impDone:'حركة تمت إضافتها',newOpt:'زبون جديد',chooseOpt:'— اختر —',viaWa:'واتساب',saveFail:'تعذر الحفظ. ',cloudSlow:'لا يمكن الوصول إلى بياناتك المحفوظة بعد. تحقق من الاتصال.',yes:'نعم، تابع',copyManual:'تم تحديد النص. اضغط مطولاً ثم انسخ.',dlFallback:'تعذر حفظ الملف على هاتفك. انسخ هذا النص واحفظه في مكان آمن.',quick:'⚡ إضافة سريعة',navStock:'المخزون',stkSearch:'ابحث عن مادة…',fAll:'الكل',fLow:'قليل',fOut:'نفد',fSoon:'قريب الانتهاء',fExp:'منتهي',sAttn:'الأهم أولاً',sName:'الاسم أ–ي',sQty:'الأقل كمية أولاً',sExp:'الأقرب انتهاءً أولاً',stkNew:'+ مادة جديدة',stkSend:'إرسال التنبيهات للمالك',stkShowMore:'عرض المزيد',stkRowExp:'الانتهاء {date} · {when}',stkNoExp:'بدون تاريخ انتهاء',tOk:'متوفر',tLow:'قليل',tOut:'نفد',tSoon:'ينتهي قريباً',tExp:'منتهي',dToday:'اليوم',dTomorrow:'غداً',dIn:'بعد {n} أيام',dIn2:'بعد يومين',dInMany:'بعد {n} يوماً',dYesterday:'أمس',dAgo:'منذ {n} أيام',dAgo2:'منذ يومين',dAgoMany:'منذ {n} يوماً',uPiece:'حبة',uPack:'باكيت',uBox:'علبة',uCarton:'كارتون',uKg:'كيلو',uLitre:'لتر',stkEmptyAdmin:'لا توجد مواد بعد. اضغط «مادة جديدة» لإضافة أول مادة.',stkNoMatch:'لا توجد مواد مطابقة.',stkNoneHere:'لا شيء هنا. كل شيء تمام.',stkNoAlerts:'لا توجد تنبيهات مخزون حالياً.',stkInStock:'المتوفر',stkLevel:'حد النقص: {n} {unit}',stkBatches:'الكميات حسب تاريخ الانتهاء',stkUse:'− خرج / بيع',stkRecv:'+ استلام بضاعة',stkSetCount:'جرد الكمية',stkRecvQty:'الكمية المستلمة',stkUseQty:'الكمية الخارجة / المباعة',stkCounted:'الكمية بعد الجرد',stkExpLbl:'تاريخ انتهاء هذه الكمية (اتركه فارغاً إن لم يوجد)',stkAfter:'بعد العملية: {a} ← {b} {unit}',stkHistory:'آخر التغييرات',stkNoHistory:'لا توجد تغييرات بعد.',stkMvIn:'استلام',stkMvOut:'خرج / بيع',stkMvSet:'جرد',stkAdjOk:'{name}: المتوفر {n} {unit}',stkUndone:'تم التراجع عن التغيير',stkPrice:'السعر',stkFillExp:'إزالة المنتهي ({n})',stkNewTitle:'مادة جديدة',stkEditTitle:'تعديل المادة',stkName:'اسم المادة',stkUnit:'الوحدة',stkQtyNow:'الكمية الحالية (اختياري)',stkQtyLocked:'المتوفر: {n} {unit}. لتغييرها استخدم خرج / استلام / جرد.',stkMinLbl:'حد النقص (تنبيه عند هذه الكمية أو أقل)',stkMinHint:'فارغ = الافتراضي للمتجر ({n}). 0 = بدون تنبيه نقص.',stkOpenExp:'تاريخ انتهاء الكمية الحالية (اختياري)',stkWarnLbl:'التنبيه قبل الانتهاء (بالأيام)',stkWarnHint:'فارغ = الافتراضي للمتجر ({n} يوم)',stkPriceLbl:'سعر البيع (اختياري)',stkBarcode:'الباركود (اختياري)',stkDelAsk:'حذف هذه المادة وسجل مخزونها؟',stkDeleted:'تم حذف المادة',stkSaved:'تم الحفظ',stkSaveMore:'حفظ وإضافة أخرى',stkNameReq:'اكتب اسم المادة.',stkNameDup:'هذه المادة موجودة',stkQtyBad:'اكتب كمية أكبر من صفر.',stkCountBad:'اكتب الكمية بعد الجرد (0 أو أكثر).',stkQtyWhole:'هذه الوحدة لا تقبل كسوراً.',stkMoreThanStock:'المتوفر فقط {n} {unit}.',stkExpBad:'اكتب تاريخ انتهاء صحيحاً.',stkExpPastAsk:'تاريخ الانتهاء هذا مضى. هل تريد الحفظ؟',stkMinBad:'حد النقص يجب أن يكون 0 أو أكثر.',stkWarnBad:'عدد الأيام يجب أن يكون بين 1 و 365.',stkLotLimit:'تواريخ انتهاء مختلفة كثيرة لهذه المادة. استخدم الجرد للترتيب.',stkLimitWarn:'لديك {n} مادة. الخطة المجانية تعمل جيداً حتى حوالي 1,000 مادة.',stkLimitMax:'تم الوصول لحد المواد (1,500). احذف المواد غير المستخدمة أولاً.',stkNoPerm:'هذا الإجراء للمدير فقط.',stkAlerts:'تنبيهات المخزون',stkMore:'+ {n} أخرى',stkViewAll:'عرض الكل',stkSendShort:'إرسال للمالك',stkMsgTitle:'تنبيهات المخزون للمالك',stkOwnerLine:'واتساب المالك: {n}',stkOwnerMissing:'رقم المالك غير محفوظ. ستختار جهة الاتصال داخل واتساب.',stkSetOwner:'حفظ رقم المالك',stkOwnerLbl:'رقم واتساب المالك',stkWarnDefLbl:'التنبيه الافتراضي قبل الانتهاء (بالأيام)',stkMinDefLbl:'حد النقص الافتراضي (0 = بدون)',stkCashCount:'السماح للكاشير بالجرد',stkAlertToast:'📦 {n} تنبيه مخزون — افتح صفحة المخزون',stkAriaFilters:'تصفية المخزون',stkAriaMinus:'تقليل الكمية',stkAriaPlus:'زيادة الكمية',stkAriaOpen:'فتح {name}',phoneBad:'رقم الهاتف يجب أن يكون 10 أو 11 رقماً (أرقام فقط).',capEntry:'يتجاوز حدك لكل عملية',capDay:'يتجاوز حدك اليومي',capDayLeft:'المتبقي من الحد اليومي',capEntryShort:'لكل عملية',capDayShort:'يومياً',capEntryLbl:'أقصى مبلغ للعملية (فارغ = بدون)',capDayLbl:'أقصى مبلغ يومياً (فارغ = بدون)',capCashierOnly:'الحدود تنطبق على الكاشير فقط. المدير بدون حدود.',pinKeep:'اتركه فارغاً للإبقاء',reqApproval:'إرسال للمدير للموافقة',reqSent:'تم الإرسال للمدير للموافقة',pendTitle:'بانتظار الموافقة',pendBy:'بطلب من',approve:'موافقة',reject:'رفض',cancelReq:'إلغاء الطلب',approved:'تمت الموافقة والإضافة',rejected:'تم حذف الطلب',reason_limit:'سقف دين الزبون',reason_maxEntry:'الحد لكل عملية',reason_maxDay:'الحد اليومي',appBy:'وافق عليه',todayDebts:'ديون اليوم',todayPays:'تسديدات اليوم',nearLimit:'قريب من السقف',dailyReport:'تقرير اليوم',sortDebt:'الأعلى ديناً',sortName:'الاسم أ–ي',sortRecent:'آخر حركة',lastEntry:'آخر إدخال',undoLast:'تراجع',undone:'تم حذف الإدخال',qLineLbl:'اكتب في سطر واحد',qLinePh:'الاسم المبلغ دين/تسديد — مثال: محمد 5000 دين',qLineAdd:'إضافة',qLineBad:'لم أفهم الرسالة. اكتب: الاسم، المبلغ، ثم دين أو تسديد.',qLineAmb:'عدة زبائن بهذا الاسم. اختر واحداً من القائمة أدناه.',qLineSim:'إضافة إلى الزبون الموجود',qLineNew:'زبون جديد. إنشاء وإضافة',qCustomer:'الزبون',qTypeName:'اكتب أو اختر الاسم',qAmount:'المبلغ',qDate:'التاريخ',qToday:'اليوم',newBalance:'الرصيد الجديد',remaining:'المتبقي',noLimit:'بدون سقف دين',limitFull:'تم الوصول إلى سقف الدين. لا مشتريات أخرى حتى يسدد الزبون.',limitOver:'غير مسموح: يتجاوز السقف بمقدار',limitMax:'أقصى مبلغ يمكن إضافته الآن:',todayEntries:'حركات اليوم',debtsToday:'ديون اليوم',defLimit:'سقف الدين الافتراضي (0 = بدون)',limitBlock:'ممنوع: تم الوصول إلى سقف الدين.',limitBlockedTag:'يتجاوز السقف – ممنوع',qAdded:'تم الحفظ',qPickFirst:'اختر زبوناً من القائمة',saveDebt:'حفظ الدين',savePay:'حفظ الدفعة',limitFullShort:'بلغ السقف',ovrLabel:'تجاوز بإذن المدير: السماح بهذه المشتريات فوق السقف',ovrAdminOnly:'فقط المدير يستطيع السماح بذلك.',ovrTag:'فوق السقف – بإذن المدير'}
 };
 let db=norm({customers:[],tx:[],settings:{}}), st={view:'home',cid:null,q:'',filter:'all'};
 let cloud=null,ready=false,loadWarn=false,shadow={},writing=Promise.resolve();
@@ -91,7 +563,7 @@ function curUser(){if(!staffOn())return null;return (me&&db.staff.find(x=>x.id==
 function isAdmin(){const u=curUser();return !staffOn()||(!!u&&u.role==='admin')}
 function hp(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
 const nd=s=>String(s).replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).trim();
-function norm(d){d.settings=Object.assign({cur:'IQD',lang:'en',shop:'',defLimit:0},d.settings||{});d.imported=d.imported||{};d.staff=d.staff||[];d.products=d.products||[];d.pend=d.pend||[];return d}
+function norm(d){d.settings=Object.assign({cur:'IQD',lang:'en',shop:'',defLimit:0},d.settings||{});d.imported=d.imported||{};d.staff=d.staff||[];d.products=d.products||[];d.pend=d.pend||[];d.items=d.items||[];return d}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.customers&&d.tx)return norm(d)}catch(e){}return norm({customers:[],tx:[],settings:{}})}
 /* save(): defined in the storage section below */
 const t=k=>I18N[db.settings.lang][k]||k;
@@ -111,13 +583,15 @@ function applyLang(){const L=db.settings.lang;document.documentElement.lang=L;do
  document.querySelector('[data-a=lang]').textContent=t('language');
  document.querySelector('[data-a=menu]').textContent=t('menu');
  const a=document.getElementById('t1'),b=document.getElementById('t2');a.textContent=t('home')+(dueList().length?' 🔔'+dueList().length:'');b.textContent=t('customers');document.getElementById('t3').textContent=t('quick');
- a.className=st.view==='home'&&!st.cid?'on':'';b.className=(st.view==='customers'||st.cid)?'on':'';document.getElementById('t3').className=(st.view==='quick'&&!st.cid)?'on':''}
+ a.className=st.view==='home'&&!st.cid?'on':'';b.className=(st.view==='customers'||st.cid)?'on':'';document.getElementById('t3').className=(st.view==='quick'&&!st.cid)?'on':'';
+ {const d=document.getElementById('t4'),n=ready?stkAl().length:0;d.innerHTML=esc(t('navStock'))+(n?'<span class="nb" aria-label="'+esc(t('stkAlerts'))+' '+n+'">'+(n>99?'99+':n)+'</span>':'');d.className=(st.view==='stock'&&!st.cid)?'on':''}}
 
 function render(){applyLang();const m=document.getElementById('main');
  if(!ready){m.innerHTML='<div class="empty">'+(loadWarn?esc(t('cloudSlow')):'…')+'</div>';return}
  if(staffOn()&&!curUser()){m.innerHTML='';showLogin();return}
+ if(!st.stkToast){st.stkToast=1;const n=stkAl().length;if(n)setTimeout(()=>toast(t('stkAlertToast').replace('{n}',n)),700)}
  if(st.cid&&cust(st.cid))m.innerHTML=detailHTML();
- else{st.cid=null;m.innerHTML=st.view==='home'?homeHTML():st.view==='quick'?quickHTML():listHTML()}}
+ else{st.cid=null;m.innerHTML=st.view==='home'?homeHTML():st.view==='quick'?quickHTML():st.view==='stock'?stockHTML():listHTML()}}
 
 function homeHTML(){
  const rows=db.customers.map(c=>({c,b:bal(c.id)}));
@@ -125,7 +599,7 @@ function homeHTML(){
  const total=owed.reduce((s,r)=>s+r.b,0);
  const top=owed.sort((a,b)=>b.b-a.b).slice(0,5);
  const rec=[...db.tx].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).slice(0,8);
- return `${pendHTML()}${dueHTML()}<div class="grid">
+ return `${pendHTML()}${dueHTML()}${stkCardHTML()}<div class="grid">
  <div class="card stat red"><div class="l">${t('totalOwed')}</div><div class="v">${fmt(total)}</div></div>
  <div class="card stat"><div class="l">${t('debtors')}</div><div class="v">${owed.length}</div></div>
  <div class="card stat"><div class="l">${t('customersCount')}</div><div class="v">${db.customers.length}</div></div></div>
@@ -195,7 +669,7 @@ function txForm(type,cid){const b=bal(cid);return `<h3>${type==='debt'?t('addDeb
  <div class="btns"><button class="btn ${type==='debt'?'red':''}">${t('save')}</button><button type="button" class="btn ghost" data-a="close">${t('cancel')}</button></div></form>`}
 function settingsForm(){return `<h3>${t('settings')}</h3><form data-f="settings"><label>${t('shopName')}</label><input name="shop" value="${esc(db.settings.shop||'')}">
  <label>${t('currency')}</label><select name="cur"><option ${db.settings.cur==='IQD'?'selected':''}>IQD</option><option ${db.settings.cur==='USD'?'selected':''}>USD</option></select><label>${t('defLimit')}</label><input name="defLimit" data-amt inputmode="decimal" value="${fmtN(db.settings.defLimit)}">
- <div class="btns"><button class="btn">${t('save')}</button><button type="button" class="btn ghost" data-a="close">${t('cancel')}</button></div></form>`}
+ ${stkSettingsHTML()}<div class="btns"><button class="btn">${t('save')}</button><button type="button" class="btn ghost" data-a="close">${t('cancel')}</button></div></form>`}
 function menuHTML(){return `<h3>${t('menu')}</h3><div style="display:grid;gap:8px;margin-top:10px">
  <button class="btn sec" data-a="products">${t('products')}</button>
  <button class="btn sec" data-a="staff">${t('staff')}</button>
@@ -286,7 +760,7 @@ async function download(name,text){let dl=null;try{dl=window.claude&&window.clau
  modalWide(`<h3>${esc(name)}</h3><div class="mute" style="font-size:13px">${t('dlFallback')}</div><textarea id="dlText" rows="10" readonly style="margin-top:8px">${esc(text)}</textarea><div class="btns"><button class="btn" data-a="dlCopy">${t('copy')}</button><button class="btn ghost" data-a="close">${t('close')}</button></div>`)}
 
 /* storage: saved online with the db capability, local fallback otherwise */
-const COLS=['customers','tx','staff','products','pend'];
+const COLS=['customers','tx','staff','products','pend','items'];
 function save(){if(cloud){cloudSave();return}try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Storage error: '+e.message)}}
 function cloudErr(e){toast(t('saveFail')+((e&&e.code)||''))}
 function cloudSave(){const jobs=[];
@@ -375,6 +849,103 @@ function qRefresh(){const info=document.getElementById('qInfo');if(!info)return;
  calc.innerHTML=h;sv.disabled=!s.ok}
 
 /* events */
+
+/* ===== stock / inventory ===== */
+const UK={pcs:'uPiece',pack:'uPack',box:'uBox',carton:'uCarton',kg:'uKg',litre:'uLitre'};
+const unitTxt=u=>UK[u]?t(UK[u]):String(u||'');
+const unitAr=u=>UK[u]?I18N.ar[UK[u]]:String(u||'');
+const isDec=u=>u==='kg'||u==='litre'||!UK[u];
+const fmtQ=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:3});
+const qv=s=>IL.parseQty(String(s==null?'':s));
+const sRole=()=>isAdmin()?'admin':'cashier';
+const sctx=()=>{const u=curUser()||{};return{now:Date.now(),by:{id:u.id||'',name:u.name||''},today:today()}};
+const KR={out:0,expired:1,low:2,expSoon:3};
+const stkAl=()=>IL.alertList(db.items,today(),db.settings);
+function whenText(d){const L=db.settings.lang,R=(k,n)=>t(k).replace('{n}',n);
+ if(d===0)return t('dToday');if(d===1)return t('dTomorrow');if(d===-1)return t('dYesterday');
+ if(d>1){if(L==='ar'&&d===2)return t('dIn2');return L==='ar'&&d>10?R('dInMany',d):R('dIn',d)}
+ const n=-d;if(L==='ar'&&n===2)return t('dAgo2');return L==='ar'&&n>10?R('dAgoMany',n):R('dAgo',n)}
+function stkRows(){const td=today();return db.items.map(r=>{const i=IL.normItem(r);return{i,s:IL.itemStatus(i,td,db.settings)}})}
+function stkTags(s){const f=s.flags,h=[];if(f.expired)h.push(['d','⛔','tExp']);if(f.out)h.push(['d solid','✖','tOut']);if(f.low)h.push(['w','▼','tLow']);if(f.expSoon)h.push(['w','⏳','tSoon']);if(!h.length)h.push(['p','✔','tOk']);
+ return h.slice(0,2).map(x=>`<span class="tag ${x[0]}"><span aria-hidden="true">${x[1]}</span> ${t(x[2])}</span>`).join(' ')}
+const stkCol=s=>(s.flags.out||s.flags.expired)?'var(--red)':s.flags.low?'var(--amberink)':'var(--ink)';
+function stkRow(r){const i=r.i,s=r.s,f=s.flags,u=unitTxt(i.unit),td=today();
+ const stripe=(f.out||f.expired)?'s-red':(f.low||f.expSoon)?'s-amber':'s-ok';
+ const lot=i.lots[0];let ex=esc(t('stkNoExp')),exs='';
+ if(lot){const d=IL.daysUntil(lot.e,td);ex=t('stkRowExp').replace('{date}','<bdi>'+esc(lot.e)+'</bdi>').replace('{when}',esc(whenText(d)));if(d<0)exs='color:var(--red);font-weight:700';else if(f.expSoon)exs='color:var(--amberink);font-weight:700'}
+ return `<div class="row ${stripe}" data-a="stkOpen" data-id="${esc(i.id)}" role="button" tabindex="0" aria-label="${esc(t('stkAriaOpen').replace('{name}',i.name))}" style="min-height:64px"><div class="n"><b>${esc(i.name)}</b><span>${stkTags(s)} <small style="${exs}">${ex}</small></span></div><div class="amt"><bdi style="font-size:16px;color:${stkCol(s)}">${fmtQ(i.qty)}</bdi> <small class="mute">${esc(u)}</small></div></div>`}
+function stkUndoBar(){const l=st.lastStk;if(!l||!db.items.some(x=>x.id===l.id))return '';if(!(isAdmin()||l.byId===(curUser()||{}).id))return '';
+ return `<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:10px"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(l.name)}</span><button class="btn ghost" data-a="stkUndo">${t('undoLast')}</button></div>`}
+function stockHTML(){
+ const all=stkRows(),q=N2((st.sq||'').trim()),F=st.sf||'all',S=st.ss||'attn';
+ const cnt={all:all.length,low:0,out:0,soon:0,expired:0};
+ all.forEach(r=>{const f=r.s.flags;if(f.low)cnt.low++;if(f.out)cnt.out++;if(f.expSoon)cnt.soon++;if(f.expired)cnt.expired++});
+ const L=all.filter(r=>{if(q&&!N2(r.i.name).includes(q)&&!(r.i.barcode&&r.i.barcode.includes(IL.toWestern((st.sq||'').trim()))))return false;const f=r.s.flags;return F==='all'||(F==='low'&&f.low)||(F==='out'&&f.out)||(F==='soon'&&f.expSoon)||(F==='expired'&&f.expired)});
+ const nm=(a,b)=>a.i.name.localeCompare(b.i.name),ee=r=>(r.i.lots[0]||{e:'9999'}).e;
+ L.sort(S==='name'?nm:S==='qty'?(a,b)=>a.i.qty-b.i.qty||nm(a,b):S==='exp'?(a,b)=>ee(a).localeCompare(ee(b))||nm(a,b):(a,b)=>b.s.severity-a.s.severity||(KR[a.s.primary]??9)-(KR[b.s.primary]??9)||a.s.key.localeCompare(b.s.key)||nm(a,b));
+ const lim=st.sl||100,chip=(k,l)=>`<button class="chip" aria-pressed="${F===k}" data-a="stkFlt" data-v="${k}">${t(l)}<small>${cnt[k]}</small></button>`;
+ const al=stkAl().length;
+ return `${stkUndoBar()}${all.length>=800?`<div class="card" style="border-color:var(--amber);background:var(--warnbg);margin-bottom:12px">${esc(t('stkLimitWarn').replace('{n}',all.length))}</div>`:''}
+ <div class="bar"><input id="sq" type="search" autocomplete="off" placeholder="${esc(t('stkSearch'))}" value="${esc(st.sq||'')}" style="min-height:44px"><select id="ssrt" style="min-height:44px">${[['attn','sAttn'],['name','sName'],['qty','sQty'],['exp','sExp']].map(o=>`<option value="${o[0]}" ${S===o[0]?'selected':''}>${t(o[1])}</option>`).join('')}</select></div>
+ <div class="chips" role="group" aria-label="${esc(t('stkAriaFilters'))}">${chip('all','fAll')}${chip('low','fLow')}${chip('out','fOut')}${chip('soon','fSoon')}${chip('expired','fExp')}</div>
+ <div class="btns"><button class="btn" data-a="stkNew">${t('stkNew')}</button>${al?`<button class="btn sec" data-a="stkSend">${t('stkSend')}</button>`:''}</div>
+ ${!all.length?`<div class="empty"><div style="font-size:30px">📦</div>${t('stkEmptyAdmin')}</div>`:!L.length?`<div class="empty">${q?t('stkNoMatch'):'✔ '+t('stkNoneHere')}</div>`:L.slice(0,lim).map(stkRow).join('')+(L.length>lim?`<button class="btn sec" style="width:100%" data-a="stkMore">${t('stkShowMore')}</button>`:'')}`}
+function stkCardHTML(){const al=stkAl();if(!al.length)return '';const c=IL.alertCounts(al),tile=(k,key,l,col)=>`<button class="tile ${c[k]?'':'z'}" data-a="stkGo" data-v="${key}"><b style="color:${col}">${c[k]}</b><small>${t(l)}</small></button>`;
+ const line=a=>{const u=esc(unitTxt(a.unit)),k=a.primary;let x;
+  if(k==='expired')x='⛔ '+t('tExp')+' · '+esc(whenText(-a.expiredAgo));else if(k==='out')x='✖ '+t('tOut');else if(k==='low')x='▼ '+t('tLow')+' · '+fmtQ(a.qty)+' '+u;else x='⏳ '+esc(whenText(a.soonDays))+' · '+fmtQ(a.soonQty)+' '+u;
+  return `<div class="arow" data-a="stkOpen" data-id="${esc(a.id)}" role="button" tabindex="0"><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.name)}</b><small style="white-space:nowrap">${x}</small></div>`};
+ return `<div class="card" style="border-color:var(--amber);background:var(--warnbg);margin-bottom:16px"><b>📦 ${t('stkAlerts')} (${al.length})</b><div class="tiles">${tile('expired','expired','fExp','var(--red)')}${tile('out','out','fOut','var(--red)')}${tile('low','low','fLow','var(--amberink)')}${tile('expSoon','soon','fSoon','var(--amberink)')}</div>${al.slice(0,5).map(line).join('')}${al.length>5?`<div class="mute" style="margin-top:6px">${t('stkMore').replace('{n}',al.length-5)}</div>`:''}<div class="btns"><button class="btn" data-a="stkSend">${t('stkSendShort')}</button><button class="btn ghost" data-a="stkGo" data-v="all">${t('stkViewAll')}</button></div></div>`}
+function stkSettingsHTML(){const S=IL.getInvSettings(db.settings);return `<h3 style="font-size:15px;margin:16px 0 0">📦 ${t('navStock')}</h3><label>${t('stkOwnerLbl')}</label><input name="ownerWa" type="tel" inputmode="numeric" data-phone maxlength="11" value="${esc(S.ownerWa)}"><label>${t('stkWarnDefLbl')}</label><input name="expWarnDays" type="number" min="0" max="365" inputmode="numeric" value="${S.expWarnDays}"><label>${t('stkMinDefLbl')}</label><input name="defMinQty" inputmode="decimal" value="${S.defMinQty||''}"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="cashierCount" value="1" style="width:auto" ${S.cashierCount?'checked':''}> ${t('stkCashCount')}</label>`}
+function smodal(h){modal(h);document.getElementById('modal').classList.add('stk')}
+function stkItem(id){const r=db.items.find(x=>x.id===id);return r?IL.normItem(r):null}
+function stkSheet(id){const i=stkItem(id);if(!i)return;const td=today(),s=IL.itemStatus(i,td,db.settings),u=esc(unitTxt(i.unit)),role=sRole();st.sid=id;
+ const und=Math.round((i.qty-IL.sumLots(i.lots))*1000)/1000,rowS='display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)';
+ const bl=i.lots.map(l=>{const d=IL.daysUntil(l.e,td),cl=d<0?'color:var(--red);font-weight:700':d<=s.warnDays?'color:var(--amberink);font-weight:700':'color:var(--mute)';return `<div style="${rowS}"><span><bdi>${esc(l.e)}</bdi> <small style="${cl}">${esc(whenText(d))}</small></span><b><bdi>${fmtQ(l.q)}</bdi> ${u}</b></div>`}).join('')+(und>0?`<div style="${rowS}"><span class="mute">${t('stkNoExp')}</span><b><bdi>${fmtQ(und)}</bdi> ${u}</b></div>`:'');
+ const hist=i.hist.map(h=>{const d=new Date(h.t),ds=h.t?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'',k=h.o==='in'?'stkMvIn':h.o==='out'?'stkMvOut':'stkMvSet';
+  return `<div style="${rowS};font-size:13px"><span><bdi>${ds}</bdi> <b><bdi>${h.o==='set'?'→ '+fmtQ(h.n):(h.q>0?'+':'−')+fmtQ(Math.abs(h.q))}</bdi></b> ${t(k)}</span><span class="mute">${esc(h.b||'')}</span></div>`}).join('');
+ const minE=s.minQty;
+ smodal(`<div style="display:flex;justify-content:space-between;gap:8px"><h3 style="overflow-wrap:anywhere">${esc(i.name)}</h3><button class="x" data-a="close" aria-label="${esc(t('close'))}" style="min-width:44px;min-height:44px">✕</button></div>
+ <div>${stkTags(s)} ${minE>0?`<small class="mute">${t('stkLevel').replace('{n}',fmtQ(minE)).replace('{unit}',u)}</small>`:''}</div>
+ <div class="mute" style="margin-top:12px">${t('stkInStock')}</div><div class="qtyBig" style="color:${stkCol(s)}"><bdi>${fmtQ(i.qty)}</bdi> <small style="font-size:16px">${u}</small></div>
+ ${i.price?`<div class="mute" style="font-size:13px">${t('stkPrice')}: <b>${fmt(i.price)}</b></div>`:''}
+ ${bl?`<h4 style="margin:14px 0 4px">${t('stkBatches')}</h4>${bl}`:''}
+ <div id="stkAct" style="margin-top:14px"><div class="btns"><button class="btn red" data-a="stkUse">${t('stkUse')}</button><button class="btn" data-a="stkRecv">${t('stkRecv')}</button>${IL.can(role,'setCount',db.settings)?`<button class="btn sec" data-a="stkCount">${t('stkSetCount')}</button>`:''}</div></div>
+ <h4 style="margin:14px 0 4px">${t('stkHistory')}</h4>${hist||`<div class="mute" style="font-size:13px">${t('stkNoHistory')}</div>`}
+ <div class="btns">${isAdmin()?`<button class="btn sec" data-a="stkEdit">${t('edit')}</button><button class="btn ghost" data-a="stkDel">${t('del')}</button>`:''}<button class="btn ghost" data-a="close">${t('close')}</button></div>`)}
+function stkPanel(kind){const i=stkItem(st.sid);if(!i)return '';const dec=isDec(i.unit),im=dec?'decimal':'numeric',s=IL.itemStatus(i,today(),db.settings);
+ const st1=`<button type="button" data-a="stkStep" data-d="-1" aria-label="${esc(t('stkAriaMinus'))}">−</button><input name="qty" id="stkQty" inputmode="${im}" autocomplete="off" value="1"><button type="button" data-a="stkStep" data-d="1" aria-label="${esc(t('stkAriaPlus'))}">+</button>`;
+ const lbl={use:'stkUseQty',recv:'stkRecvQty',count:'stkCounted'}[kind];
+ return `<form data-f="stk${kind}"><label>${t(lbl)} (${esc(unitTxt(i.unit))})</label>${kind==='count'?`<input name="qty" id="stkQty" inputmode="${im}" autocomplete="off" value="${i.qty}">`:`<div class="step">${st1}</div>`}
+ ${kind==='recv'?`<label>${t('stkExpLbl')}</label><input type="date" name="exp">`:''}
+ ${kind==='use'&&s.expiredQty>0?`<div style="margin-top:8px"><button type="button" class="btn ghost" data-a="stkFillExp" data-v="${s.expiredQty}">${t('stkFillExp').replace('{n}',fmtQ(s.expiredQty))}</button></div>`:''}
+ <div id="stkPrev" class="mute" style="margin-top:8px;direction:ltr;text-align:start"></div><div id="stkErr"></div>
+ <div class="btns"><button class="btn" type="submit">${t('save')}</button><button type="button" class="btn ghost" data-a="stkCancel">${t('cancel')}</button></div></form>`}
+function stkPrev(){const f=document.querySelector('#modal form[data-f^=stk]');if(!f||!f.elements.qty)return;const i=stkItem(st.sid);if(!i)return;const k=f.dataset.f,q=qv(f.elements.qty.value),pv=document.getElementById('stkPrev'),er=document.getElementById('stkErr'),sv=f.querySelector('[type=submit]');
+ if(!pv||!er||!sv)return;let nq=null,bad='';
+ if(q!==null){if(k==='stkuse'){if(q>i.qty)bad=t('stkMoreThanStock').replace('{n}',fmtQ(i.qty)).replace('{unit}',unitTxt(i.unit));nq=i.qty-q}else if(k==='stkrecv')nq=i.qty+q;else nq=q}
+ nq=nq===null?null:Math.round(nq*1000)/1000;
+ pv.innerHTML=nq!==null&&!bad?esc(t('stkAfter').replace('{a}',fmtQ(i.qty)).replace('{b}',fmtQ(nq)).replace('{unit}',unitTxt(i.unit))):'';
+ er.innerHTML=bad?limBox(esc(bad)):'';sv.disabled=!!bad}
+function stkErrMsg(r,i){const e=r.error;return e==='INSUFFICIENT'?t('stkMoreThanStock').replace('{n}',fmtQ(r.available!=null?r.available:i.qty)).replace('{unit}',unitTxt(i.unit)):e==='BAD_DATE'?t('stkExpBad'):e==='LOT_LIMIT'?t('stkLotLimit'):e==='NAME_REQUIRED'?t('stkNameReq'):t('stkQtyBad')}
+function stkCommit(prev,r,quiet){if(!r.ok){toast(stkErrMsg(r,prev));return false}
+ const k=db.items.findIndex(x=>x.id===prev.id);if(k<0)return false;
+ st.lastStk={id:prev.id,prev:JSON.parse(JSON.stringify(prev)),byId:(curUser()||{}).id||'',name:prev.name};
+ db.items[k]=r.item;save();closeModal();render();if(!quiet)toast(t('stkAdjOk').replace('{name}',r.item.name).replace('{n}',fmtQ(r.item.qty)).replace('{unit}',unitTxt(r.item.unit)));return true}
+function recvAsk(item,q,exp,done){const r=IL.receive(item,q,exp,sctx());if(!r.ok&&r.error==='PAST_EXPIRY'){ask(t('stkExpPastAsk'),()=>done(IL.receive(item,q,exp,Object.assign(sctx(),{allowPast:true}))));return}done(r)}
+function itemForm(i){i=i||null;const ad=isAdmin(),S=IL.getInvSettings(db.settings),sel=i?i.unit:'pcs';
+ const opts=Object.keys(UK).map(k=>`<option value="${k}" ${sel===k?'selected':''}>${t(UK[k])}</option>`).join('')+(i&&!UK[i.unit]?`<option value="${esc(i.unit)}" selected>${esc(i.unit)}</option>`:'');
+ const dec=i?isDec(i.unit):false;
+ return `<h3>${i?t('stkEditTitle'):t('stkNewTitle')}</h3><form data-f="stkitem" autocomplete="off"><input type="hidden" name="id" value="${i?esc(i.id):''}">
+ <label>${t('stkName')} *</label><input name="name" value="${i?esc(i.name):''}" autocomplete="off">
+ <label>${t('stkUnit')}</label><select name="unit" id="stkUnitSel">${opts}</select>
+ ${i?`<div class="mute" style="font-size:13px;margin-top:8px">${t('stkQtyLocked').replace('{n}',fmtQ(i.qty)).replace('{unit}',esc(unitTxt(i.unit)))}</div>`:`<label>${t('stkQtyNow')}</label><input name="qty" id="stkNewQty" inputmode="numeric" autocomplete="off"><label>${t('stkOpenExp')}</label><input type="date" name="exp">`}
+ ${ad?`<label>${t('stkMinLbl')}</label><input name="minQty" inputmode="decimal" value="${i&&i.minQty!==null?i.minQty:''}"><div class="mute" style="font-size:12px">${t('stkMinHint').replace('{n}',fmtQ(S.defMinQty))}</div>
+ <label>${t('stkWarnLbl')}</label><input name="warnDays" type="number" min="1" max="365" inputmode="numeric" value="${i&&i.warnDays!==null?i.warnDays:''}"><div class="mute" style="font-size:12px">${t('stkWarnHint').replace('{n}',S.expWarnDays)}</div>
+ <label>${t('stkPriceLbl')}</label><input name="price" data-amt inputmode="decimal" value="${i?fmtN(i.price):''}">`:''}
+ ${(!i||ad)?`<label>${t('stkBarcode')}</label><input name="barcode" inputmode="numeric" autocomplete="off" value="${i?esc(i.barcode):''}">`:''}
+ <div class="btns"><button class="btn" type="submit">${t('save')}</button>${i?'':`<button class="btn sec" type="submit" data-more="1">${t('stkSaveMore')}</button>`}<button type="button" class="btn ghost" data-a="close">${t('cancel')}</button></div></form>`}
+function stkMsgText(){const al=stkAl().map(a=>Object.assign({},a,{unit:unitAr(a.unit)}));return IL.buildAlertMessageArabic(al,db.settings.shop||'',today())}
+
 const A={
  lang(){db.settings.lang=db.settings.lang==='en'?'ar':'en';save();render()},
  menu(){modal(menuHTML())},
@@ -387,7 +958,7 @@ const A={
  addTx(d){draftItems=[];modal(txForm(d.type,st.cid));limRefresh()},
  delTx(d){ask(t('confirmDelTx'),()=>{db.tx=db.tx.filter(x=>x.id!==d.id);save();render()})},
  fillFull(d){const i=document.querySelector('#modal [name=amount]');i.value=fmtN(d.v);i.focus()},
- logout(){st.lastTx=null;me=null;try{sessionStorage.removeItem('dbme')}catch(e){}st.cid=null;render()},
+ logout(){st.lastTx=null;st.lastStk=null;me=null;try{sessionStorage.removeItem('dbme')}catch(e){}st.cid=null;render()},
  products(){modal(productsForm())},
  staff(){modal(staffForm())},
  delProd(d){db.products=db.products.filter(p=>p.id!==d.id);save();modal(productsForm())},
@@ -435,6 +1006,24 @@ const A={
    if(r.key)db.imported[r.key]=1;n++});
   save();closeModal();imp=null;render();toast(n+' '+t('impDone')+(skipped?' · '+skipped+' '+t('limitBlockedTag'):''))},
  close:closeModal,
+ stkFlt(d){st.sf=d.v;st.sl=100;render()},
+ stkGo(d){st.view='stock';st.cid=null;st.sf=d.v;st.ss='attn';st.sq='';st.sl=100;render();scrollTo(0,0)},
+ stkMore(){st.sl=(st.sl||100)+100;render()},
+ stkOpen(d){stkSheet(d.id)},
+ stkNew(){if(db.items.length>=1500){toast(t('stkLimitMax'));return}smodal(itemForm(null))},
+ stkEdit(){if(!isAdmin())return;const i=stkItem(st.sid);if(i)smodal(itemForm(i))},
+ stkDel(){if(!isAdmin()){toast(t('stkNoPerm'));return}const id=st.sid;ask(t('stkDelAsk'),()=>{db.items=db.items.filter(x=>x.id!==id);save();render();toast(t('stkDeleted'))})},
+ stkUse(){const a=document.getElementById('stkAct');a.innerHTML=stkPanel('use');stkPrev();document.getElementById('stkQty').select()},
+ stkRecv(){const a=document.getElementById('stkAct');a.innerHTML=stkPanel('recv');stkPrev();document.getElementById('stkQty').select()},
+ stkCount(){if(!IL.can(sRole(),'setCount',db.settings)){toast(t('stkNoPerm'));return}const a=document.getElementById('stkAct');a.innerHTML=stkPanel('count');stkPrev();document.getElementById('stkQty').select()},
+ stkCancel(){stkSheet(st.sid)},
+ stkStep(d){const el=document.getElementById('stkQty'),v=qv(el.value)||0,n=Math.round((v+(+d.d))*1000)/1000;if(n>0){el.value=String(n);stkPrev()}},
+ stkFillExp(d){const el=document.getElementById('stkQty');el.value=String(+d.v);stkPrev()},
+ stkUndo(){const l=st.lastStk;if(!l)return;const k=db.items.findIndex(x=>x.id===l.id);if(k<0)return;db.items[k]=l.prev;st.lastStk=null;save();render();toast(t('stkUndone'))},
+ stkSend(){const m=stkMsgText();if(!m){toast(t('stkNoAlerts'));return}const ph=IL.getInvSettings(db.settings).ownerWa;
+  smodal(`<h3>📦 ${t('stkMsgTitle')}</h3><div class="mute" style="font-size:13px">${ph?t('stkOwnerLine').replace('{n}','<bdi>'+esc(ph)+'</bdi>'):t('stkOwnerMissing')}</div><textarea id="stkMsg" rows="12" dir="rtl" style="margin-top:8px">${esc(m)}</textarea><div class="btns"><a id="stkWa" class="btn" target="_blank" rel="noopener" href="${esc(IL.waLink(ph,m))}">${t('whatsapp')}</a><button class="btn sec" data-a="stkCopy">${t('copy')}</button>${isAdmin()&&!ph?`<button class="btn ghost" data-a="stkSetOwner">${t('stkSetOwner')}</button>`:''}<button class="btn ghost" data-a="close">${t('close')}</button></div>`)},
+ stkCopy(){copyFrom('stkMsg')},
+ stkSetOwner(){if(isAdmin())A.settings()},
  dayReport(){dayReport()},
  reqApproval(){const f=document.querySelector('#modal form[data-f=tx]');if(!f)return;const c=cust(f.dataset.cid),a=parseAmt(f.querySelector('[name=amount]').value);if(!c||!(a>0)){toast(t('required'));return}
   addPend({cid:c.id,amount:a,note:f.querySelector('[name=note]').value.trim(),items:draftItems.slice()});draftItems=[];closeModal();render()},
@@ -448,7 +1037,7 @@ const A={
  print:statement,
  settings(){modal(settingsForm())},
  backup(){download('debt-book-backup-'+today()+'.json',JSON.stringify(db,null,2),'application/json');closeModal()},
- restore(){const f=document.getElementById('file');f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.customers||!d.tx)throw 0;const nv=norm(d);ask(t('confirmRestore'),()=>{db=nv;save();closeModal();render();toast(t('restoreOk'))})}catch(e){toast(t('restoreBad'))}};r.readAsText(f.files[0])};f.click()},
+ restore(){const f=document.getElementById('file');f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.customers||!d.tx)throw 0;if(!Array.isArray(d.items))d.items=db.items;const nv=norm(d);['ownerWa','expWarnDays','defMinQty','cashierCount'].forEach(k=>{if(!(k in nv.settings)&&k in db.settings)nv.settings[k]=db.settings[k]});nv.items=nv.items.map(IL.normItem);ask(t('confirmRestore'),()=>{db=nv;save();closeModal();render();toast(t('restoreOk'))})}catch(e){toast(t('restoreBad'))}};r.readAsText(f.files[0])};f.click()},
  csv(){const h=[t('name'),t('phone'),t('balance')+' ('+db.settings.cur+')'];const r=db.customers.map(c=>[c.name,c.phone,bal(c.id)]);download('balances-'+today()+'.csv','\ufeff'+[h,...r].map(l=>l.map(csvCell).join(',')).join('\n'),'text/csv');closeModal()},
  csvtx(){const h=[t('date'),t('name'),'Type',t('amount')+' ('+db.settings.cur+')',t('note')];const r=[...db.tx].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,(cust(x.cid)||{}).name,x.type,x.amount,x.note]);download('transactions-'+today()+'.csv','\ufeff'+[h,...r].map(l=>l.map(csvCell).join(',')).join('\n'),'text/csv');closeModal()}
 };
@@ -484,8 +1073,41 @@ document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e
   else{s={id:uid(),name,pin:hp('dbk:'+pin),role,...lim};db.staff.push(s)}
   if(first){me={id:s.id};try{sessionStorage.setItem('dbme',JSON.stringify(me))}catch(e){}}
   save();render();modal(staffForm())}
- if(f==='settings'){db.settings.shop=d.shop.trim();db.settings.cur=d.cur;const dl=parseAmt(d.defLimit);db.settings.defLimit=dl>0?dl:0;save();closeModal();render()}
+ if(f==='settings'){const ow=nd(d.ownerWa||'').replace(/\D/g,'');if(ow&&(ow.length<10||ow.length>11)){toast(t('phoneBad'));return}db.settings.shop=d.shop.trim();db.settings.cur=d.cur;const dl=parseAmt(d.defLimit);db.settings.defLimit=dl>0?dl:0;{const wd=parseInt(nd(d.expWarnDays||'')),mq=parseAmt(d.defMinQty||'');db.settings.ownerWa=ow;db.settings.expWarnDays=wd>=0&&wd<=365?wd:14;db.settings.defMinQty=mq>0?mq:0;db.settings.cashierCount=!!d.cashierCount}save();closeModal();render()}
 });
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='sq'){st.sq=el.value;const p=el.selectionStart;render();const i=document.getElementById('sq');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(x){}}return}
+ if(el.id==='stkMsg'){const a=document.getElementById('stkWa');if(a)a.href=IL.waLink(IL.getInvSettings(db.settings).ownerWa,el.value);return}
+ if(el.id==='stkQty')stkPrev()});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='ssrt'){st.ss=el.value;render();return}
+ if(el.id==='stkUnitSel'){const q=document.getElementById('stkNewQty');if(q)q.inputMode=isDec(el.value)?'decimal':'numeric'}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'&&e.target.dataset.a==='stkOpen'){e.preventDefault();A.stkOpen(e.target.dataset)}});
+document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f||f.slice(0,3)!=='stk')return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),role=sRole();
+ if(f==='stkuse'||f==='stkrecv'||f==='stkcount'){const i=stkItem(st.sid);if(!i)return;const q=qv(d.qty);
+  if(q===null||(f!=='stkcount'&&!(q>0))){toast(f==='stkcount'?t('stkCountBad'):t('stkQtyBad'));return}
+  if(!isDec(i.unit)&&!Number.isInteger(q)){toast(t('stkQtyWhole'));return}
+  if(f==='stkuse'){stkCommit(i,IL.use(i,q,sctx()));return}
+  if(f==='stkcount'){if(!IL.can(role,'setCount',db.settings)){toast(t('stkNoPerm'));return}stkCommit(i,IL.setCount(i,q,sctx()));return}
+  recvAsk(i,q,d.exp||'',r=>stkCommit(i,r));return}
+ if(f==='stkitem'){const name=(d.name||'').trim();if(!name){toast(t('stkNameReq'));return}
+  const old=d.id?stkItem(d.id):null,dup=IL.findDuplicate(db.items.map(IL.normItem),name,d.barcode||'',old?old.id:undefined);if(dup){toast(t('stkNameDup')+': '+dup.name);return}
+  const ad=isAdmin(),more=!!(e.submitter&&e.submitter.dataset.more),unit=d.unit||'pcs';
+  let minQty=old?old.minQty:null,warnDays=old?old.warnDays:null,price=old?old.price:null;
+  if(ad){const mt=(d.minQty||'').trim();if(mt===''){minQty=null}else{const m=qv(mt);if(m===null){toast(t('stkMinBad'));return}minQty=m}
+   const wt=(d.warnDays||'').trim();if(wt===''){warnDays=null}else{const w=parseInt(nd(wt));if(!(w>=1&&w<=365)){toast(t('stkWarnBad'));return}warnDays=w}
+   const pt=(d.price||'').trim();price=pt===''?null:(parseAmt(pt)>=0?parseAmt(pt):null)}
+  const barcode=(d.barcode||'').trim();
+  if(old){if(!isDec(unit)&&!Number.isInteger(old.qty)){toast(t('stkQtyWhole'));return}
+   const nw=Object.assign({},old,{name,unit,barcode:ad?barcode:old.barcode,minQty,warnDays,price}),g=IL.guardItemChange(role,old,IL.normItem(nw),db.settings);if(!g.ok){toast(t('stkNoPerm'));return}
+   const k=db.items.findIndex(x=>x.id===old.id);if(k<0)return;db.items[k]=IL.normItem(nw);save();closeModal();render();toast(t('stkSaved'));return}
+  if(db.items.length>=1500){toast(t('stkLimitMax'));return}
+  const qt=(d.qty||'').trim(),q=qt===''?0:qv(qt);if(q===null){toast(t('stkQtyBad'));return}if(!isDec(unit)&&!Number.isInteger(q)){toast(t('stkQtyWhole'));return}
+  const c=sctx(),r0=IL.newItem({name,unit,barcode,minQty,warnDays,price},Object.assign({id:uid()},c));if(!r0.ok){toast(stkErrMsg(r0,{unit}));return}
+  const fin=r=>{if(!r.ok){toast(stkErrMsg(r,{unit}));return}db.items.push(r.item);save();closeModal();render();toast(t('stkSaved')+': '+r.item.name);if(more)smodal(itemForm(null))};
+  if(q>0)recvAsk(r0.item,q,d.exp||'',fin);else fin(r0)}
+});
+
 boot();
 </script>
 </html>
