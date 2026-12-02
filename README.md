@@ -1,4 +1,4 @@
-# Debt Book on GitHub Pages + Firebase
+# Shopna on GitHub Pages + Firebase
 
 Free setup. The page is hosted on GitHub; customers and entries are saved in a free Firebase database, so every employee's phone shows the same book. Everyone logs in with an email and password you create for them.
 
@@ -15,10 +15,10 @@ Files in this folder: `index.html` (the app), `cloud.js` (login + database link)
 8. Open `firebase-config.js` and replace each `PASTE_...` value with the matching value from step 7. Save.
 
 ## Part 2. GitHub (the web address) — about 5 minutes
-1. At github.com create a free account, then **New repository**. Name it (e.g. `debtbook`). Choose **Public** (free GitHub Pages needs this; no customer data is stored in GitHub, only the app).
+1. At github.com create a free account, then **New repository**. Name it (e.g. `shopna`). Choose **Public** (free GitHub Pages needs this; no customer data is stored in GitHub, only the app).
 2. Click **uploading an existing file** and upload **all files in this folder** (including `.nojekyll` and your edited `firebase-config.js`). Commit.
 3. Open **Settings → Pages**. Under Source choose **Deploy from a branch**, branch **main**, folder **/ (root)**, Save.
-4. After a minute your address appears: `https://YOUR-USERNAME.github.io/debtbook/`.
+4. After a minute your address appears: `https://YOUR-USERNAME.github.io/shopna/`.
 5. Back in Firebase: **Authentication → Settings → Authorized domains → Add domain** and add `YOUR-USERNAME.github.io`.
 
 ## Part 3. On the phones
