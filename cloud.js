@@ -24,7 +24,7 @@
     document.head.appendChild(script);
   }
   function loadEnhancements() {
-    ['inventory-ui.js', 'dashboard-enhancements.js', 'toolbar-controls.js'].forEach(loadEnhancement);
+    ['inventory-ui.js', 'inventory-overlay-fix.js', 'dashboard-enhancements.js', 'toolbar-controls.js'].forEach(loadEnhancement);
   }
 
   if (typeof firebase === 'undefined') {
@@ -35,7 +35,6 @@
     show('<h3>Setup needed</h3><p>Open <b>firebase-config.js</b> and paste your Firebase settings (see README).</p>');
     return;
   }
-
   firebase.initializeApp(config);
   var auth = firebase.auth();
   var firestore = firebase.firestore();
@@ -43,14 +42,13 @@
   var adapter = {
     doc: function (path) {
       var doc = firestore.doc(path);
-      return { path: path, set: function (value) { return doc.set(value); }, delete: function () { return doc.delete(); } };
+      return { path:path, set:function (value) { return doc.set(value); }, delete:function () { return doc.delete(); } };
     },
     collection: function (name) {
       var collection = firestore.collection(name);
-      return { onSnapshot: function (next, error) { return collection.onSnapshot(next, error); } };
+      return { onSnapshot:function (next, error) { return collection.onSnapshot(next, error); } };
     }
   };
-
   var started = false;
   function login() {
     show('<h3 style="margin-top:0">Shopna · دخول المتجر</h3><label>Email · البريد</label><input id="lgE" type="email" autocomplete="username" inputmode="email" style="width:100%;box-sizing:border-box;padding:10px;margin:4px 0 12px"><label>Password · كلمة المرور</label><input id="lgP" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:10px;margin:4px 0 12px"><button id="lgB" style="width:100%;padding:11px;background:#1f7a4d;color:white;border:0;border-radius:8px;font-weight:700">Sign in · دخول</button><p id="lgX" style="color:#c0392b"></p>');
@@ -75,11 +73,8 @@
       hide();
       loadEnhancements();
       if (!started) { started = true; resolveDb(adapter); }
-    } else if (started) {
-      location.reload();
-    } else {
-      login();
-    }
+    } else if (started) location.reload();
+    else login();
   });
   window.shopSignOut = function () { return auth.signOut(); };
 })();
