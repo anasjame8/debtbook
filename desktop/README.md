@@ -1,10 +1,10 @@
-# Dukkani desktop build
+# Dukkani desktop (Windows)
 
-Build the Windows portable app (one .exe, no installer):
+Version 1.3.0. Works fully offline, like Warehouse Manager.
 
-1. Install Node.js LTS (https://nodejs.org).
-2. In this folder run: `npm install`
-3. Run: `npm run dist`
-4. The file appears in `dist\Dukkani-1.1.0.exe`. Copy it to the shop PC and double-click it.
+- Build: `npm install`, then `npm run dist`. The installer appears in `dist` as `Dukkani Setup 1.3.0.exe`.
+- Install: double-click the Setup file. It adds Desktop and Start-menu shortcuts and opens the app.
+- Data: saved automatically to `%APPDATA%\Dukkani\dukkani-data.json`.
+- Backups: one copy per day in `%APPDATA%\Dukkani\backups`, the last 60 days kept.
 
 Windows may show "unknown publisher" the first time: click More info, then Run anyway.
