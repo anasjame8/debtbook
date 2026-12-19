@@ -4,6 +4,7 @@ const { app, BrowserWindow, Menu, ipcMain, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
+if (!app.requestSingleInstanceLock()) { app.quit(); }
 app.setName('Dukkani');
 app.setPath('userData', path.join(app.getPath('appData'), 'Dukkani'));
 
@@ -65,9 +66,7 @@ function createWindow() {
   win.on('close', flush);
 }
 
-if (app.requestSingleInstanceLock()) {
-  app.whenReady().then(() => { load(); createWindow(); });
-}
+app.whenReady().then(() => { load(); createWindow(); });
 app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); } });
 app.on('before-quit', flush);
 app.on('window-all-closed', () => { flush(); app.quit(); });
