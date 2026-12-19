@@ -1,6 +1,6 @@
 // Dukkani desktop app. Works fully offline. All data is saved automatically to a file in
 // AppData\Roaming\Dukkani\dukkani-data.json, with a daily backup copy kept in the backups folder.
-const { app, BrowserWindow, Menu, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -12,6 +12,11 @@ app.setPath('userData', path.join(app.getPath('appData'), 'Dukkani'));
 const dir = app.getPath('userData');
 const FILE = path.join(dir, 'dukkani-data.json');
 const BK_DIR = path.join(dir, 'backups');
+const BK_CFG = path.join(dir, 'backup-settings.json');
+function backupFolder() {
+  try { const c = JSON.parse(fs.readFileSync(BK_CFG, 'utf8')); if (c && c.folder) return c.folder; } catch (e) {}
+  return BK_DIR;
+}
 let store = {}, dirty = false, timer = null;
 
 function load() {
@@ -39,17 +44,25 @@ function flush() {
 function schedule() { dirty = true; clearTimeout(timer); timer = setTimeout(flush, 400); }
 function backupDaily() {
   try {
-    fs.mkdirSync(BK_DIR, { recursive: true });
+    if (!fs.existsSync(FILE)) return;
+    const folder = backupFolder();
+    fs.mkdirSync(folder, { recursive: true });
     const d = new Date();
     const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    if (!fs.existsSync(FILE)) return;
-    const target = path.join(BK_DIR, 'dukkani-' + day + '.json');
+    const target = path.join(folder, 'dukkani-' + day + '.json');
     if (!fs.existsSync(target)) fs.copyFileSync(FILE, target);
-    const files = fs.readdirSync(BK_DIR).filter(f => /^dukkani-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
-    files.slice(0, Math.max(0, files.length - 60)).forEach(f => { try { fs.unlinkSync(path.join(BK_DIR, f)); } catch (e) {} });
   } catch (e) {}
 }
 
+ipcMain.handle('dk-choose-backup-folder', async () => {
+  const r = await dialog.showOpenDialog({ properties: ['openDirectory', 'createDirectory'], title: 'Choose where backups are saved' });
+  if (r.canceled || !r.filePaths[0]) return null;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(BK_CFG, JSON.stringify({ folder: r.filePaths[0] }));
+  backupDaily();
+  return r.filePaths[0];
+});
+ipcMain.handle('dk-backup-folder', () => backupFolder());
 ipcMain.on('dk-get', (e, k) => { e.returnValue = Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; });
 ipcMain.on('dk-set', (e, k, v) => { store[k] = v; schedule(); });
 ipcMain.on('dk-remove', (e, k) => { delete store[k]; schedule(); });
