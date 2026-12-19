@@ -17,6 +17,6 @@
     "productName": "Dukkani",
     "files": ["main.js", "app/**/*"],
     "win": { "target": [{ "target": "portable", "arch": ["x64"] }] },
-    "portable": { "artifactName": "Dukkani-${version}.exe" }
+    "portable": { "artifactName": "Dukkani.exe" }
   }
 }
