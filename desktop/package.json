@@ -31,7 +31,7 @@
       "runAfterFinish": true,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "shortcutName": "Dukkani",
+      "shortcutName": "Dukkani ${version}",
       "deleteAppDataOnUninstall": false
     }
   }
