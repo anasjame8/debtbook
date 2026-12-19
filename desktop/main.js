@@ -1,5 +1,8 @@
 // Dukkani desktop shell: opens the offline app in its own window. No browser tabs, no address bar.
 const { app, BrowserWindow, Menu } = require('electron');
+
+// Data stays in AppData\Roaming\Dukkani, the same place whether started from the installer or this folder.
+app.setName('Dukkani');
 const path = require('path');
 
 function createWindow() {
