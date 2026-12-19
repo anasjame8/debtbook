@@ -17,7 +17,7 @@ function backupFolder() {
   try { const c = JSON.parse(fs.readFileSync(BK_CFG, 'utf8')); if (c && c.folder) return c.folder; } catch (e) {}
   return BK_DIR;
 }
-let store = {}, dirty = false, timer = null;
+let store = {}, dirty = false, timer = null, backupWarned = false;
 
 function load() {
   try { fs.mkdirSync(dir, { recursive: true }); store = JSON.parse(fs.readFileSync(FILE, 'utf8')) || {}; }
@@ -25,8 +25,9 @@ function load() {
     // Damaged or missing file: restore the newest daily backup instead of starting empty.
     store = {};
     try {
-      const newest = fs.readdirSync(BK_DIR).filter(f => /^dukkani-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().pop();
-      if (newest) store = JSON.parse(fs.readFileSync(path.join(BK_DIR, newest), 'utf8')) || {};
+      const folder = backupFolder();
+      const newest = fs.readdirSync(folder).filter(f => /^dukkani-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().pop();
+      if (newest) store = JSON.parse(fs.readFileSync(path.join(folder, newest), 'utf8')) || {};
     } catch (_) {}
   }
 }
@@ -51,7 +52,13 @@ function backupDaily() {
     const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const target = path.join(folder, 'dukkani-' + day + '.json');
     if (!fs.existsSync(target)) fs.copyFileSync(FILE, target);
-  } catch (e) {}
+  } catch (e) {
+    // Folder unreachable (for example an unplugged USB drive): warn once per run, then keep working.
+    if (!backupWarned) {
+      backupWarned = true;
+      dialog.showErrorBox('Dukkani', 'The backup folder cannot be reached:\n' + backupFolder() + '\n\nChoose another folder with the Backup folder button.');
+    }
+  }
 }
 
 ipcMain.handle('dk-choose-backup-folder', async () => {

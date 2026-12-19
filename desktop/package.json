@@ -1,7 +1,7 @@
 {
   "name": "dukkani",
   "productName": "Dukkani",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Dukkani shop debt and stock book (offline desktop app)",
   "main": "main.js",
   "scripts": {
