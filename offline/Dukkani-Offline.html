@@ -947,6 +947,7 @@ function stkMsgText(){const al=stkAl().map(a=>Object.assign({},a,{unit:unitAr(a.
 const FS={h:null,st:'',t:null,at:null,empty:false,dirty:false};
 setInterval(fsTick,5*60e3);
 function fsIdb(op,val){return new Promise((res,rej)=>{try{const r=indexedDB.open('shopna_fs',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{try{const s=r.result.transaction('k',op==='get'?'readonly':'readwrite').objectStore('k'),q=op==='get'?s.get('h'):op==='put'?s.put(val,'h'):s.delete('h');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+function logPriceChange(old,nw,role){const at=new Date().toISOString(),out=[];['price','cost'].forEach(f=>{if((old[f]??null)!==(nw[f]??null))out.push({at,by:role,item:nw.name,field:f,from:old[f]??null,to:nw[f]??null})});if(out.length){db.priceLog=(Array.isArray(db.priceLog)?db.priceLog:[]).concat(out).slice(-1000)}}
 const fsAr=()=>db.settings.lang==='ar';
 async function fsWrite(){if(!FS.h)return;try{const w=await FS.h.createWritable();await w.write(JSON.stringify(db,null,1));await w.close();FS.st='ok';FS.at=new Date()}catch(e){FS.st='perm'}fsRefresh()}
 function fsSched(){if(!FS.h)return;FS.dirty=true}
@@ -1126,7 +1127,7 @@ document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f||f.slice
   const barcode=(d.barcode||'').trim();
   if(old){if(!isDec(unit)&&!Number.isInteger(old.qty)){toast(t('stkQtyWhole'));return}
    const nw=Object.assign({},old,{name,unit,barcode:ad?barcode:old.barcode,minQty,warnDays,price,cost}),g=IL.guardItemChange(role,old,IL.normItem(nw),db.settings);if(!g.ok){toast(t('stkNoPerm'));return}
-   const k=db.items.findIndex(x=>x.id===old.id);if(k<0)return;db.items[k]=IL.normItem(nw);save();closeModal();render();toast(t('stkSaved'));return}
+   const k=db.items.findIndex(x=>x.id===old.id);if(k<0)return;db.items[k]=IL.normItem(nw);logPriceChange(old,db.items[k],role);save();closeModal();render();toast(t('stkSaved'));return}
   if(db.items.length>=1500){toast(t('stkLimitMax'));return}
   const qt=(d.qty||'').trim(),q=qt===''?0:qv(qt);if(q===null){toast(t('stkQtyBad'));return}if(!isDec(unit)&&!Number.isInteger(q)){toast(t('stkQtyWhole'));return}
   const c=sctx(),r0=IL.newItem({name,unit,barcode,minQty,warnDays,price,cost},Object.assign({id:uid()},c));if(!r0.ok){toast(stkErrMsg(r0,{unit}));return}
