@@ -1,28 +1,62 @@
-// Dukkani desktop shell: opens the offline app in its own window. No browser tabs, no address bar.
-const { app, BrowserWindow, Menu } = require('electron');
-
-// Data stays in AppData\Roaming\Dukkani, the same place whether started from the installer or this folder.
-app.setName('Dukkani');
+// Dukkani desktop app. Works fully offline. All data is saved automatically to a file in
+// AppData\Roaming\Dukkani\dukkani-data.json, with a daily backup copy kept in the backups folder.
+const { app, BrowserWindow, Menu, ipcMain, shell } = require('electron');
 const path = require('path');
+const fs = require('fs');
+
+app.setName('Dukkani');
+app.setPath('userData', path.join(app.getPath('appData'), 'Dukkani'));
+if (!app.requestSingleInstanceLock()) { app.quit(); }
+
+const dir = app.getPath('userData');
+const FILE = path.join(dir, 'dukkani-data.json');
+const BK_DIR = path.join(dir, 'backups');
+let store = {}, dirty = false, timer = null;
+
+function load() {
+  try { fs.mkdirSync(dir, { recursive: true }); store = JSON.parse(fs.readFileSync(FILE, 'utf8')) || {}; }
+  catch (e) { store = {}; }
+}
+function flush() {
+  clearTimeout(timer); timer = null;
+  if (!dirty) return;
+  try {
+    const tmp = FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(store));
+    fs.renameSync(tmp, FILE);
+    dirty = false;
+    backupDaily();
+  } catch (e) { /* keep dirty; retry on the next change */ }
+}
+function schedule() { dirty = true; clearTimeout(timer); timer = setTimeout(flush, 400); }
+function backupDaily() {
+  try {
+    fs.mkdirSync(BK_DIR, { recursive: true });
+    const day = new Date().toISOString().slice(0, 10);
+    const target = path.join(BK_DIR, 'dukkani-' + day + '.json');
+    if (!fs.existsSync(target)) fs.copyFileSync(FILE, target);
+    const files = fs.readdirSync(BK_DIR).filter(f => /^dukkani-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+    files.slice(0, Math.max(0, files.length - 60)).forEach(f => { try { fs.unlinkSync(path.join(BK_DIR, f)); } catch (e) {} });
+  } catch (e) {}
+}
+
+ipcMain.on('dk-get', (e, k) => { e.returnValue = Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; });
+ipcMain.on('dk-set', (e, k, v) => { store[k] = v; schedule(); });
+ipcMain.on('dk-remove', (e, k) => { delete store[k]; schedule(); });
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1200,
-    height: 800,
-    minWidth: 480,
-    title: 'Dukkani',
-    autoHideMenuBar: true,
-    webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false }
+    width: 1200, height: 800, minWidth: 480, title: 'Dukkani', autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false, nodeIntegration: false }
   });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
-  // Block navigation to outside pages; the app is fully local.
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.on('close', flush);
 }
 
-app.whenReady().then(() => {
-  createWindow();
-  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
-});
-app.on('window-all-closed', () => app.quit());
+app.whenReady().then(() => { load(); createWindow(); });
+app.on('second-instance', () => {});
+app.on('before-quit', flush);
+app.on('window-all-closed', () => { flush(); app.quit(); });
