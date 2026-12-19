@@ -1,4 +1,4 @@
-# Shopna on GitHub Pages + Firebase
+# Dukkani on GitHub Pages + Firebase
 
 Free setup. The page is hosted on GitHub; customers and entries are saved in a free Firebase database, so every employee's phone shows the same book. Everyone logs in with an email and password you create for them.
 
