@@ -1,4 +1,4 @@
-// Connects the debt book to Firebase (shared database + staff login).
+// Connects Dukkani to Firebase (shared database + staff login).
 (function () {
   var cfg = window.FIREBASE_CONFIG || {};
   var resolveDb; var dbReady = new Promise(function (r) { resolveDb = r; });
