@@ -1,0 +1,22 @@
+{
+  "name": "dukkani",
+  "productName": "Dukkani",
+  "version": "1.1.0",
+  "description": "Dukkani shop debt and stock book (offline desktop app)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.dukkani.app",
+    "productName": "Dukkani",
+    "files": ["main.js", "app/**/*"],
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }] },
+    "portable": { "artifactName": "Dukkani-${version}.exe" }
+  }
+}
