@@ -663,7 +663,7 @@ function txForm(type,cid){const b=bal(cid);return `<h3>${type==='debt'?t('addDeb
  <label>${t('note')}</label><input name="note" autocomplete="off">
  ${type==='debt'?`<label>${t('remindCollect')}</label><input type="date" name="remind" value="${esc(cust(cid).remindDate||'')}">`:''}
  <div class="btns"><button class="btn ${type==='debt'?'red':''}">${t('save')}</button><button type="button" class="btn ghost" data-a="close">${t('cancel')}</button></div></form>`}
-function settingsForm(){return `<h3>${t('settings')}</h3><form data-f="settings"><label>${t('shopName')}</label><input name="shop" value="${esc(db.settings.shop||'')}">
+function settingsForm(){return `<h3>${t('settings')}</h3><form data-f="settings"><label>${t('shopName')}</label><input name="shop" value="${esc(db.settings.shop||'')}"><label>Dollar rate (IQD for 1 USD) · سعر الدولار بالدينار</label><input name="usd" inputmode="decimal" value="${esc(db.settings.usd||'')}">
  <label>${t('currency')}</label><select name="cur"><option ${db.settings.cur==='IQD'?'selected':''}>IQD</option><option ${db.settings.cur==='USD'?'selected':''}>USD</option></select><label>${t('defLimit')}</label><input name="defLimit" data-amt inputmode="decimal" value="${fmtN(db.settings.defLimit)}">
  ${stkSettingsHTML()}<div class="btns"><button class="btn">${t('save')}</button><button type="button" class="btn ghost" data-a="close">${t('cancel')}</button></div></form>`}
 function menuHTML(){return `<h3>${t('menu')}</h3><div style="display:grid;gap:8px;margin-top:10px">
@@ -1099,7 +1099,7 @@ document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e
   else{s={id:uid(),name,pin:hp('dbk:'+pin),role,...lim};db.staff.push(s)}
   if(first){me={id:s.id};try{sessionStorage.setItem('dbme',JSON.stringify(me))}catch(e){}}
   save();render();modal(staffForm())}
- if(f==='settings'){const ow=nd(d.ownerWa||'').replace(/\D/g,'');if(ow&&(ow.length<10||ow.length>11)){toast(t('phoneBad'));return}db.settings.shop=d.shop.trim();db.settings.cur=d.cur;const dl=parseAmt(d.defLimit);db.settings.defLimit=dl>0?dl:0;{const wd=parseInt(nd(d.expWarnDays||'')),mq=parseAmt(d.defMinQty||'');db.settings.ownerWa=ow;db.settings.expWarnDays=wd>=0&&wd<=365?wd:14;db.settings.defMinQty=mq>0?mq:0;db.settings.cashierCount=!!d.cashierCount}save();closeModal();render()}
+ if(f==='settings'){const ow=nd(d.ownerWa||'').replace(/\D/g,'');if(ow&&(ow.length<10||ow.length>11)){toast(t('phoneBad'));return}db.settings.shop=d.shop.trim();db.settings.cur=d.cur;{const ur=parseAmt(d.usd||'');db.settings.usd=ur>0?ur:0};const dl=parseAmt(d.defLimit);db.settings.defLimit=dl>0?dl:0;{const wd=parseInt(nd(d.expWarnDays||'')),mq=parseAmt(d.defMinQty||'');db.settings.ownerWa=ow;db.settings.expWarnDays=wd>=0&&wd<=365?wd:14;db.settings.defMinQty=mq>0?mq:0;db.settings.cashierCount=!!d.cashierCount}save();closeModal();render()}
 });
 document.addEventListener('input',e=>{const el=e.target;
  if(el.id==='sq'){st.sq=el.value;const p=el.selectionStart;render();const i=document.getElementById('sq');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(x){}}return}
